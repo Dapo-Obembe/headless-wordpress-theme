@@ -1,0 +1,21 @@
+{
+	"name": "acf/homepage",
+	"title": "Homepage",
+	"description": "Show Ready-made Homepage Block",
+	"category": "alpha-web-blocks",
+	"icon": "block-default",
+	"style": ["awc-tailwind-style", "file:./style.css"],
+	"script": ["homepage-script"],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "homepage.php"
+	},
+	"supports": {
+		"align": true,
+		"anchor": true,
+		"spacing": {
+			"padding": ["top", "bottom"],
+			"margin": ["top", "bottom"]
+		}
+	}
+}
