@@ -5,20 +5,23 @@
   "type": "module",
   "description": "A modern WordPress + TailwindCSS starter theme for building fast WordPress themes made and managed by [Dapo Obembe](https://www.dapoobembe.com). This lightweight, performance-focused WordPress Tailwind starter theme provides a solid foundation for custom WordPress theme development with TailwindCss, Vite and Advanced Custom Fields (ACF) integration.",
   "author": "Dapo Obembe",
-  "keywords": ["TailwindCSS", "WordPress Tailwindcss starter theme"],
+  "keywords": [
+    "TailwindCSS",
+    "WordPress Tailwindcss starter theme"
+  ],
   "scripts": {
-     "dev": "vite build --watch",
+    "dev": "vite build --watch",
     "build": "vite build",
     "clean": "rm -rf dist/"
   },
   "devDependencies": {
-   "autoprefixer": "^10.4.0",
-    "cssnano": "^6.0.0",
-    "postcss": "^8.4.0",
-    "tailwindcss": "^4.1.12",
-    "vite": "^7.1.4"
+    "vite": "^7.1.12"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.12"
+    "@swup/head-plugin": "^2.3.1",
+    "@swup/scripts-plugin": "^2.1.0",
+    "@tailwindcss/vite": "^4.1.16",
+    "swup": "^4.8.2",
+    "tailwindcss": "^4.1.16"
   }
 }

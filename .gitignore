@@ -8,6 +8,7 @@ composer-lock.json
 yarn.lock
 
 # build files
+vendor/
 dist
 dist/icons/svgSprite.js
 sourcemaps/

@@ -16,38 +16,55 @@ define( 'THEME_VERSION', wp_get_theme()->get( 'Version' ) );
 
 /**
  * This function enqueues the vite assets in the front and backend.
- * 
- * The backend block editor is necessary so that you can see a preview 
+ *
+ * The backend block editor is necessary so that you can see a preview
  * of a block even if that page is not previewed.
  *
  * @package TailPress
  */
 function tailpress_enqueue_assets() {
-	$dist_path = get_template_directory() . '/dist';
-	$dist_uri  = get_template_directory_uri() . '/dist';
+	$manifest_path = get_template_directory() . '/dist/.vite/manifest.json';
 
-	// Load compiled CSS.
-	$css_file = $dist_path . '/style.css';
-	if ( file_exists( $css_file ) ) {
-		wp_enqueue_style(
-			'tailpress-style',
-			$dist_uri . '/style.css',
-			array(),
-			filemtime( $css_file )
-		);
+	if ( ! file_exists( $manifest_path ) ) {
+		return;
 	}
 
-	// Load compiled JS (if available).
-	$js_file = $dist_path . '/app.js';
-	if ( file_exists( $js_file ) ) {
+	$manifest = json_decode( file_get_contents( $manifest_path ), true );
+
+	if ( isset( $manifest['assets/js/app.js'] ) ) {
+		$entry = $manifest['assets/js/app.js'];
+
+		// Enqueue JS.
 		wp_enqueue_script(
-			'tailpress-scripts',
-			$dist_uri . '/app.js',
+			'app-js',
+			get_template_directory_uri() . '/dist/' . $entry['file'],
 			array(),
-			filemtime( $js_file ),
+			THEME_VERSION,
 			true
 		);
+
+		// Enqueue CSS (if generated).
+		if ( isset( $entry['css'] ) ) {
+			foreach ( $entry['css'] as $css_file ) {
+				wp_enqueue_style(
+					'app-css',
+					get_template_directory_uri() . '/dist/' . $css_file,
+					array(),
+					THEME_VERSION
+				);
+			}
+		}
 	}
 }
 add_action( 'wp_enqueue_scripts', 'tailpress_enqueue_assets' );
 add_action( 'enqueue_block_editor_assets', 'tailpress_enqueue_assets' );
+
+
+// Mark the main script to not reload
+function add_swup_ignore( $tag, $handle ) {
+	if ( 'app-js' === $handle ) {
+		return str_replace( '<script', '<script data-swup-ignore-script', $tag );
+	}
+	return $tag;
+}
+add_filter( 'script_loader_tag', 'add_swup_ignore', 10, 2 );

@@ -1,13 +1,41 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Your custom CSS files */
+@import "./utilities.css";
+@import "./components/index.css";
+
+@theme {
+  --color-primary: "#b9ff66";
+  --color-secondary: "#191a23";
+  --color-accent: "#f3f3f3";
+  --color-text: "#334155";
+  --color-border: "#e5e7eb";
+  --color-bodyBg: "#f9fafb";
+
+  --color-whatsapp: "#25d366";
+  --color-twitter: "#1da1f2";
+  --color-linkedin: "#0077b5";
+  --color-facebook: "#3b5998";
+
+  /* Specify animations here. Useful mostly for above-the-fold */
+  --animate-fadeInUp: fadeInUp 0.8s ease-in forwards;
+  --animate-zoomIn: zoomIn 0.8s ease-out forwards;
+  --animate-slideInRight: slideInRight 0.8s forwards linear;
+  --animate-slideInLeft: slideInLeft 0.8s forwards linear;
+}
 
 body {
-  background: var(--background);
+  background: var(--color-bodyBg);
   font-family: "Space Grotesk";
 
   &.menu-open {
     @apply overflow-hidden;
+  }
+
+  &:not(.wp-admin) {
+    [data-animate] {
+      opacity: 0;
+    }
   }
 }
 
@@ -20,29 +48,4 @@ html {
     --color-border: #1f2937;
     --color-body-bg: #0f172a;
   }
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: 500;
-  font-style: Medium;
-  line-height: 100%;
-  letter-spacing: 0%;
-  @apply leading-tight;
-}
-
-h1 {
-  font-size: clamp(2.6875rem, 2.3134rem + 1.5962vw, 3.75rem);
-}
-
-h2 {
-  font-size: clamp(2.25rem, 2.162rem + 0.3756vw, 2.5rem);
-}
-
-.container {
-  @apply max-w-[1320px] mx-auto;
 }

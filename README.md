@@ -1,20 +1,21 @@
-# TailPress WordPress Starter Theme
+# TailPress - WordPress Theme Boilerplate
 
-A modern WordPress + TailwindCSS boilerplate for building fast WordPress themes made and managed by [Dapo Obembe](https://www.dapoobembe.com). This lightweight, performance-focused WordPress Starter Theme provides a solid foundation for custom WordPress theme development with TailwindCss, Vite and Advanced Custom Fields (ACF) integration.
+A modern WordPress boilerplate that uses Vite, Swupjs and TailwindCSS boilerplate for building fast WordPress WordPress sites made and managed by [Dapo Obembe](https://www.dapoobembe.com). This lightweight, performance-focused WordPress boilerplate provides a solid foundation for custom WordPress theme development with TailwindCss, Vite, Swupjs and Advanced Custom Fields (ACF) integration.
 
 There is no overly-complicated set up in the backend.
 
-## Who is TailPress WordPress Starter Theme for?
+## Who is TailPress WordPress boilerplate for?
 
-This WordPress TailwindCSS boilerplate is for developers who would love to use Vite, TailwindCss to build amazing Themes. The data are set up using ACF/SCF. You can either use classic approach or build blocks inside your theme.
+This WordPress TailwindCSS boilerplate is for developers who would love to use Vite, Swupjs, and TailwindCss to build amazing Themes. The data are set up using ACF/SCF. You can either use classic approach or build blocks inside your theme.
 
-If I can do something with WordPress, is to ensure it is fast. This approach helps me get at least 80/100 in performance and 100 in other Lighthouse metrics.
+If I can do something with WordPress, is to ensure it is fast.
 
 ## Features
 
 - 🎨 TailwindCSS integration for utility-first styling
 - 🧩 Advanced Custom Fields (ACF) or Secure Custom Fields (SCF) support and integration
-- VITE for better development which include HMR
+- VITE for better bundling
+- Swupjs for SPA-like page transition
 - 📱 Responsive design out of the box
 - 🔍 SEO-friendly structure
 - 🔒 Security best practices
@@ -28,8 +29,8 @@ If I can do something with WordPress, is to ensure it is fast. This approach hel
 - PHP 7.4+
 - Node.js 14+
 - npm or yarn
-- Advanced Custom Fields plugin (PRO is needed if you want repeater fields and others)
-- Basic knowledge of PHP, JS, WordPress, TailwindCSS, and ACF
+- Secure Custom Fields/Advanced Custom Fields plugin (PRO is needed if you want repeater fields and others)
+- Basic knowledge of PHP, JS, WordPress, TailwindCSS, Swupjs, and ACF
 
 ## Getting Started
 
@@ -115,10 +116,7 @@ Start the development environment with:
 npm run dev
 ````
 
-Because we are using Vite for bundling the files, the local environment is set up to pick the assets using @vite-client. When you run npm run build, the dist/ will be created (which has been set up to work in production).
-
-- You can then access your work on http://localhost:9000 or whatever port you choose to use.
-- Your changes will be saved immediately and you see them on the frontend wihtout refreshing your browser. Thanks to Vite's HMR.
+and watch for changes.
 
 ### Production Build
 
@@ -142,8 +140,8 @@ your-theme-name/
 |-- acf-blocks/             # Custom acf blocks you need (See the Note below this section)
 |-- acf-json/               # Your ACF data stored here in JSON immediately you create them in the backend
 ├── dist/                   # Compiled assets (auto-generated)
-│   ├── css/
-│   ├── js/                 # css and js compiled/bundled
+│   ├── .vite/              # Contains the manifest.json
+│   ├── assets/             # Contains the bundled scripts and styles
 |   |-- icons/
 ├── inc/                    # PHP includes
 │   ├── partials/           # Reusable functions for items like buttons, img, etc
@@ -163,9 +161,7 @@ your-theme-name/
 │   └── swiperjs/           # SwiperJs files
 │   └── sprite.svg          # Sprite for your svg icons
 ├── template-parts/         # Template partials for modularization
-│   ├── components/         # Component template parts
-│   ├── elements/           # Elements used across the website. Remove or leave as is
-│   └── frontpage/          # Files for the frontpage
+│   ├── components/         # Component template parts. Modify as you like
 ├── functions.php           # Theme functions
 ├── index.php               # Main template file/Blog Archive
 ├── front-page.php          # Home page (if you set static homepage)
@@ -229,7 +225,7 @@ get_footer();
 
 ### TailwindCSS Configuration
 
-Customize TailwindCSS in the `tailwind.config.js` file:
+Customize TailwindCSS in the `tailwind.config.js` file: Using the latest Tailwind approach, may not be needed.
 
 ```js
 module.exports = {
@@ -331,9 +327,8 @@ This project is licensed under the GPL v2 or later.
 - Built by [Dapo Obembe]: https://www.dapoobembe.com
 - TailwindCSS: https://tailwindcss.com
 - WordPress: https://wordpress.org
-- Advanced Custom Fields: https://www.advancedcustomfields.com
+- Secure Custom Fields: https://developer.wordpress.org/secure-custom-fields/
 
 ## Contact
 
 For support or inquiries, please contact [obembedapo@gmail.com].
-# tailpress

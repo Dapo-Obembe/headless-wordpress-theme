@@ -1,5 +1,5 @@
 {
-  "name": "TailPress/wp-phpcs-setup",
+  "name": "tailpress/wp-phpcs-setup",
   "description": "WordPress PHPCS setup with no deprecated sniffs",
   "type": "project",
   "require-dev": {

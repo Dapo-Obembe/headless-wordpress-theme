@@ -2,12 +2,14 @@
 /**
  * HOME PAGE - Hero Section
  */
-if(!defined( 'ABSPATH' ) ) {
-    exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
 ?>
 
-<section class="homepage__hero min-h-screen bg-primary">
-    <div class="container"></div>
+<section class="homepage__hero min-h-screen flex justify-center items-center bg-[#000] text-white">
+	<div class="container ">
+		<h1>HELLO WORLD!</h1>
+	</div>
 </section>
