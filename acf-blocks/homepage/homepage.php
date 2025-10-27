@@ -35,7 +35,7 @@ else :
 
 <div id="<?php echo esc_attr( $block_id ); ?>" class="<?php echo esc_attr( $block_class ); ?>">
 	<!-- Home Hero -->   
-	<?php echo awc_include_block_section( 'homepage', 'hero' ); ?>
+	<?php echo esc_html( tailpress_include_block_section( 'homepage', 'hero' ) ); ?>
   
 </div>
 

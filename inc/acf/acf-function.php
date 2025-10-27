@@ -6,52 +6,19 @@
  * This includes setting up options pages, defining custom fields and related features.
  *
  * @package TailPress
+ *
+ * @author Dapo Obembe <https://www.dapoobembe.com>
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-/**
- * Add the ACF options page.
- */
-if ( function_exists( 'acf_add_options_page' ) ) {
-	acf_add_options_page(
-		array(
-			'page_title' => 'Website Settings', // Title displayed on the options page.
-			'menu_title' => 'Website Settings', // Title displayed in the WordPress admin menu.
-			'menu_slug'  => 'theme-settings', // The slug for the menu item.
-			'capability' => 'manage_options', // Capability required to access the page.
-			'redirect'   => false,            // Keep the user on the same page after saving.
-			'position'   => 60,
-		)
-	);
-}
-
-/**
- * Save ACF JSON directly into the acf-json/ folder.
- */
-add_filter(
-	'acf/settings/save_json',
-	function ( $path ) {
-		// Save ACF JSON files in the specified directory.
-		$path = get_stylesheet_directory() . '/acf-json';
-		return $path;
-	}
-);
-
-add_filter(
-	'acf/settings/load_json',
-	function ( $paths ) {
-		// Load ACF JSON files from the specified directory.
-		$paths[] = get_stylesheet_directory() . '/acf-json';
-		return $paths;
-	}
-);
 
 
 /**
- * AWC Blocks registration.
+ * Blocks registration.
  */
-function awc_block_registration() {
+function tailpress_block_registration() {
 	$blocks_dir    = get_stylesheet_directory() . '/acf-blocks/';
 	$block_folders = glob( $blocks_dir . '*', GLOB_ONLYDIR );
 
@@ -61,7 +28,7 @@ function awc_block_registration() {
 		}
 	}
 }
-add_action( 'acf/init', 'awc_block_registration' );
+add_action( 'acf/init', 'tailpress_block_registration' );
 
 /**
  * Register the Blocks Style and Script
@@ -97,7 +64,7 @@ function register_script_for_block() {
 				$uri  = get_stylesheet_directory_uri() . '/dist/' . $css_file;
 
 				wp_register_style(
-					'awc-tailwind-style',
+					'tailpress-tailwind-style',
 					$uri,
 					array(),
 					filemtime( $path ),

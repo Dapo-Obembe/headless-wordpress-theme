@@ -32,5 +32,6 @@ document.addEventListener("DOMContentLoaded", () => {
   swup.hooks.on("page:view", () => {
     updateActiveNavigation();
   });
+
   updateActiveNavigation();
 });

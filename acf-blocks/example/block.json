@@ -4,7 +4,7 @@
 	"description": "Show Example Block",
 	"category": "alpha-web-blocks",
 	"icon": "block-default",
-	"style": ["awc-tailwind-style", "file:./style.css"],
+	"style": ["tailpress-tailwind-style", "file:./style.css"],
 	"script": ["example-script"],
 	"acf": {
 		"mode": "preview",

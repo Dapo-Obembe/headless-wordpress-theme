@@ -8,7 +8,9 @@
  * @since 1.0
  */
 
-if(!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * This function includes all the files inside the inc/.
@@ -17,11 +19,12 @@ if(!defined('ABSPATH')) exit;
  */
 function include_inc_files() {
 	$files = array(
-	
+
 		'./inc/acf/', // ACF/SCF Functions.
 		'./inc/custom-functions/', // Custom functions that act independently of the theme templates.
 		'./inc/google-recaptcha/', // Google recaptcha setup. Remove if you don't want recaptcha.
 		'./inc/partials/', // Custom functions re-usable UI elements used across the theme.
+		'./inc/performance/', // Performance functions and hooks.
 		'./inc/post-types/', // Register all your post types.
 		'./inc/shortcodes/', // Shortcodes used in the theme.
 		'./inc/filters/', // All filtering actions.
@@ -46,12 +49,9 @@ function include_inc_files() {
 include_inc_files();
 
 /**
- * NOTE: Developer, do not add any custom functions in this file. 
+ * NOTE: Developer, do not add any custom functions in this file.
  * Find the relevant file to add your custom functions in the inc/ folder.
  * Or add them like inc/custom-functions/your-function-name.
- * 
+ *
  * Happy coding!!!
  */
-
-
-

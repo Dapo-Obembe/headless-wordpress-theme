@@ -60,7 +60,7 @@ add_action( 'wp_enqueue_scripts', 'tailpress_enqueue_assets' );
 add_action( 'enqueue_block_editor_assets', 'tailpress_enqueue_assets' );
 
 
-// Mark the main script to not reload
+// Mark the main script to not reload.
 function add_swup_ignore( $tag, $handle ) {
 	if ( 'app-js' === $handle ) {
 		return str_replace( '<script', '<script data-swup-ignore-script', $tag );

@@ -2,22 +2,25 @@
 /**
  * Theme setup files.
  */
-if(!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 // Adds theme support for post formats.
-if ( ! function_exists( 'awc_tw_plate_setup' ) ) :
+if ( ! function_exists( 'tailpress_tw_plate_setup' ) ) :
 
-	/* Add theme support for title tag
+	/*
+	Add theme support for title tag
 	*/
-    add_theme_support( 'title-tag' );
+	add_theme_support( 'title-tag' );
 	/**
 	 * Adds theme support for post formats.
 	 *
-	 * @since AWC TW Plate 1.0
+	 * @since tailpress TW Plate 1.0
 	 *
 	 * @return void
 	 */
-	function awc_tw_plate_setup() {
+	function tailpress_tw_plate_setup() {
 		add_theme_support( 'post-formats', array( 'aside', 'audio', 'chat', 'gallery', 'image', 'link', 'quote', 'status', 'video' ) );
 	}
 
@@ -100,4 +103,4 @@ if ( ! function_exists( 'awc_tw_plate_setup' ) ) :
 	add_theme_support( 'responsive-embeds' );
 
 endif;
-add_action( 'after_setup_theme', 'awc_tw_plate_setup' );
+add_action( 'after_setup_theme', 'tailpress_tw_plate_setup' );

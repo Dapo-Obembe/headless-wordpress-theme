@@ -1,7 +1,7 @@
 <?php
 /**
- * Block: FAQS.
- * 
+ * Block: Example Block
+ *
  * @param   array $block The block settings and attributes.
  * @param   string $content The block inner HTML (empty).
  * @param   bool $is_preview True during AJAX preview.
@@ -31,6 +31,6 @@ if ( ! empty( $block['align'] ) ) {
 
 
 <section id="<?php echo esc_attr( $block_id ); ?>" class="<?php echo esc_attr( $block_class ); ?>">
-    <h2>Example Block</h2>
+	<h2>Example Block</h2>
 </section>
-    
+	

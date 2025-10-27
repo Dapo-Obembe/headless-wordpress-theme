@@ -1,4 +1,4 @@
-function initExampleBlock() {
+export function initExampleBlock() {
   console.log("Hello world from example block");
 }
 
