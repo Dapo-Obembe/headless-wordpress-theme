@@ -14,57 +14,153 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Theme assets version.
 define( 'THEME_VERSION', wp_get_theme()->get( 'Version' ) );
 
+// Define the Vite Dev Server URL.
+define( 'VITE_DEV_SERVER_URL', 'http://localhost:5173' );
+
 /**
- * This function enqueues the vite assets in the front and backend.
+ * Check if Vite dev server is running.
  *
- * The backend block editor is necessary so that you can see a preview
- * of a block even if that page is not previewed.
+ * @return bool
+ */
+function is_vite_dev_server_running() {
+	// Only check in local/development environments.
+	$env = wp_get_environment_type();
+	if ( $env !== 'local' && $env !== 'development' ) {
+		return false;
+	}
+
+	// Use transient to cache the check for 10 seconds to avoid repeated requests.
+	$transient_key = 'vite_dev_server_running';
+	$cached        = get_transient( $transient_key );
+
+	if ( false !== $cached ) {
+		return (bool) $cached;
+	}
+
+	// Check if dev server is actually responding.
+	$response = wp_remote_get(
+		VITE_DEV_SERVER_URL . '/@vite/client',
+		array(
+			'timeout'     => 1,
+			'sslverify'   => false,
+			'redirection' => 0,
+		)
+	);
+
+	$is_running = ! is_wp_error( $response ) && wp_remote_retrieve_response_code( $response ) === 200;
+
+	// Cache the result for 10 seconds.
+	set_transient( $transient_key, $is_running ? 1 : 0, 10 );
+
+	return $is_running;
+}
+
+/**
+ * Enqueues assets for development or production.
  *
  * @package TailPress
  */
 function tailpress_enqueue_assets() {
-	$manifest_path = get_template_directory() . '/dist/.vite/manifest.json';
 
-	if ( ! file_exists( $manifest_path ) ) {
-		return;
-	}
+	// Enqueue Fonts.
+	wp_enqueue_style( 'anton-font', get_stylesheet_directory_uri() . '/assets/fonts/anton/anton.css', array(), THEME_VERSION );
+	wp_enqueue_style( 'roboto-font', get_stylesheet_directory_uri() . '/assets/fonts/roboto/roboto.css', array(), THEME_VERSION );
 
-	$manifest = json_decode( file_get_contents( $manifest_path ), true );
+	// Check if Vite Dev Server is Running.
+	$is_dev = is_vite_dev_server_running();
 
-	if ( isset( $manifest['assets/js/app.js'] ) ) {
-		$entry = $manifest['assets/js/app.js'];
+	if ( $is_dev ) {
 
-		// Enqueue JS.
+		// Vite client for HMR during dev mode.
 		wp_enqueue_script(
-			'app-js',
-			get_template_directory_uri() . '/dist/' . $entry['file'],
+			'vite-client',
+			VITE_DEV_SERVER_URL . '/@vite/client',
 			array(),
-			THEME_VERSION,
+			null,
+			false
+		);
+
+		// Main CSS entry.
+		wp_enqueue_script(
+			'vite-css',
+			VITE_DEV_SERVER_URL . '/assets/css/input.css',
+			array( 'vite-client' ),
+			null,
+			false
+		);
+
+		// Main JS entry.
+		wp_enqueue_script(
+			'vite-app',
+			VITE_DEV_SERVER_URL . '/assets/js/app.js',
+			array( 'vite-client' ),
+			null,
 			true
 		);
 
-		// Enqueue CSS (if generated).
-		if ( isset( $entry['css'] ) ) {
-			foreach ( $entry['css'] as $css_file ) {
-				wp_enqueue_style(
-					'app-css',
-					get_template_directory_uri() . '/dist/' . $css_file,
-					array(),
-					THEME_VERSION
-				);
-			}
+	} else {
+		// Production Mode.
+		$manifest_path = get_stylesheet_directory() . '/dist/.vite/manifest.json';
+
+		if ( ! file_exists( $manifest_path ) ) {
+			return;
+		}
+
+		$manifest = json_decode( file_get_contents( $manifest_path ), true );
+
+		if ( ! $manifest ) {
+			return;
+		}
+
+		// Enqueue CSS.
+		if ( isset( $manifest['assets/css/input.css']['file'] ) ) {
+			$css_file = $manifest['assets/css/input.css']['file'];
+
+			wp_enqueue_style(
+				'tailpress-styles',
+				get_stylesheet_directory_uri() . '/dist/' . $css_file,
+				array(),
+				THEME_VERSION
+			);
+		}
+
+		// Enqueue JS.
+		if ( isset( $manifest['assets/js/app.js']['file'] ) ) {
+			$js_file = $manifest['assets/js/app.js']['file'];
+
+			wp_enqueue_script(
+				'tailpress-scripts',
+				get_stylesheet_directory_uri() . '/dist/' . $js_file,
+				array(),
+				THEME_VERSION,
+				true
+			);
 		}
 	}
 }
 add_action( 'wp_enqueue_scripts', 'tailpress_enqueue_assets' );
 add_action( 'enqueue_block_editor_assets', 'tailpress_enqueue_assets' );
 
+/**
+ * Adds type="module" to the scripts.
+ *
+ * Useful for fixing some swupjs scripts not loading on page transition.
+ *
+ * @param string $tag the tag being selected.
+ * @param string $handle The script handle used in enqueuing it.
+ */
+function tailpress_add_type_module( $tag, $handle ) {
+	$module_handles = array( 'tailpress-scripts', 'vite-client', 'vite-css', 'vite-app' );
 
-// Mark the main script to not reload.
-function add_swup_ignore( $tag, $handle ) {
-	if ( 'app-js' === $handle ) {
-		return str_replace( '<script', '<script data-swup-ignore-script', $tag );
+	if ( in_array( $handle, $module_handles, true ) ) {
+		$tag = str_replace( '<script', '<script type="module"', $tag );
+
+		// Add data-swup-ignore-script only to main app.
+		if ( 'tailpress-scripts' === $handle || 'vite-app' === $handle ) {
+			$tag = str_replace( '<script type="module"', '<script type="module" data-swup-ignore-script', $tag );
+		}
 	}
+
 	return $tag;
 }
-add_filter( 'script_loader_tag', 'add_swup_ignore', 10, 2 );
+add_filter( 'script_loader_tag', 'tailpress_add_type_module', 10, 2 );

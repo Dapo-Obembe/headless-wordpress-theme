@@ -32,7 +32,7 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 <body <?php body_class(); ?>>
 	<?php wp_body_open(); ?>
 
-	<header class="min-h-[80px] flex items-center pb-0 border-b-2 border-secondary bg-bodyBg sticky z-99999 top-0 px-[1rem] lg:px-[2.5rem]">
+	<header class="min-h-20 flex items-center pb-0 border-b-2 border-secondary bg-primary sticky z-99999 top-0 px-4 lg:px-10">
 		<div class="container mx-auto flex justify-between items-center">
 			<!-- Logo -->
 			<div class="site-logo">
