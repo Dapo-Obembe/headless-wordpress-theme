@@ -39,6 +39,10 @@ add_filter(
 	}
 );
 
+// Disable admin bar on the frontend.
+add_filter( 'show_admin_bar', '__return_false' );
+
+
 
 /**
  * Modify the comment form cookies message.

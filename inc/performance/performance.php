@@ -88,33 +88,18 @@ add_filter(
 add_action(
 	'wp_head',
 	function () {
-		if ( is_admin() ) {
+		if ( is_admin() || ! is_singular() ) {
 			return;
 		}
 
-		global $post;
-		if ( has_post_thumbnail( $post->ID ) ) {
-			$hero = get_the_post_thumbnail_url( $post->ID, 'full' );
+		$post_id = get_the_ID();
+		if ( ! $post_id || ! has_post_thumbnail( $post_id ) ) {
+			return;
+		}
+
+		$hero = get_the_post_thumbnail_url( $post_id, 'full' );
+		if ( $hero ) {
 			echo '<link rel="preload" href="' . esc_url( $hero ) . '" as="image" fetchpriority="high">';
 		}
 	}
-);
-
-
-/**
- * Defer scripts
- */
-add_filter(
-	'script_loader_tag',
-	function ( $tag, $handle, $src ) {
-		if ( is_admin() ) {
-			return $tag;
-		}
-		if ( strpos( $tag, ' defer' ) === false ) {
-			$tag = str_replace( '<script ', '<script defer ', $tag );
-		}
-		return $tag;
-	},
-	10,
-	3
 );
