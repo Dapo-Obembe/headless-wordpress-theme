@@ -25,6 +25,13 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+	<script>
+		// Prevent FOUC by setting initial state before CSS loads
+		if (!document.documentElement.classList.contains('swup-enabled')) {
+			document.documentElement.style.opacity = '0';
+		}
+	</script>
+
 	<?php wp_head(); ?>
 	
 </head>

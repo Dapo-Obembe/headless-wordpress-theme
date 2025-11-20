@@ -27,6 +27,10 @@ document.addEventListener("DOMContentLoaded", () => {
     ],
   });
 
+  // Prevent FOUC.
+  document.documentElement.classList.add("swup-enabled");
+  document.documentElement.style.opacity = "";
+
   // Init custom blocks function on first load
   initBlocks();
 
