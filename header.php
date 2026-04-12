@@ -25,11 +25,23 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-	<script>
-		// Prevent FOUC by setting initial state before CSS loads
-		if (!document.documentElement.classList.contains('swup-enabled')) {
-			document.documentElement.style.opacity = '0';
+	<style>
+		/* Hide the body or specific animated elements until CSS loads */
+		.no-fouc { 
+			opacity: 0; 
+			transform: translateY(20px);
+			visibility: hidden;
 		}
+		
+		@keyframes backup-show { to { opacity: 1; visibility: visible; transform: translateY(0); } }
+		.no-fouc { animation: backup-show 0.3s forwards .8s;  }
+	</style>
+
+	<script>
+		document.documentElement.classList.add('no-fouc');
+		window.addEventListener('DOMContentLoaded', () => {
+			document.documentElement.classList.remove('no-fouc');
+		});
 	</script>
 
 	<?php wp_head(); ?>
@@ -73,5 +85,4 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 		</div>
 	</header>
 	<main id="main" class="site-main mt-0 mb-0" role="main">
-		<div class="overlay transition-overlay"></div> <!--Transition Overlay -->
-		<div id="swup" class="entry-content transition-fade">
+		<div class="entry-content">

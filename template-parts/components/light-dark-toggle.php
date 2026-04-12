@@ -12,27 +12,36 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ?>
 
-<button id="theme-toggle" aria-label="Toggle dark mode" class="p-2 border-0 flex items-center relative" title="Toggle dark mode">
-	<?php
-	echo the_svg(
-		'moon',
-		array(
-			'class'  => 'dark-icon hidden cursor-pointer text-white relative',
-			'width'  => 20,
-			'height' => 20,
-			'title'  => 'Dark Mode',
-		)
-	);
-	?>
-	<?php
-	echo the_svg(
-		'sun',
-		array(
-			'class'  => 'light-icon cursor-pointer text-white relative',
-			'width'  => 20,
-			'height' => 20,
-			'title'  => 'Light Mode',
-		)
-	);
-	?>
+<button 
+	x-data 
+	@click="$store.theme.toggle()" 
+	class="p-2 border-0 flex items-center relative group" 
+	aria-label="Toggle dark mode"
+>
+	<span x-show="!$store.theme.isDark" x-cloak>
+		<?php
+		echo the_svg(
+			'moon',
+			array(
+				'class'  => 'text-white',
+				'width'  => 20,
+				'height' => 20,
+			)
+		);
+		?>
+	</span>
+
+	<span x-show="$store.theme.isDark" x-cloak>
+		<?php
+		echo the_svg(
+			'sun',
+			array(
+				'class'  => 'text-white',
+				'width'  => 20,
+				'height' => 20,
+			)
+		);
+		?>
+	</span>
 </button>
+

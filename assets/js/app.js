@@ -1,91 +1,39 @@
 /* 
-  From Author(Dapo Obembe): Feel free to remove Swupjs if too complex for you.
-  Check https://swup.js.org for more info and guide or consult me here: https://www.dapoobembe.com/contact
+  Main JS File: Scripts Importation
+
+  @author Dapo Obembe <https://www.dapoobembe.com>
+  @version 1.0.0
+  @since 1.0.0
+
+  ADVICE: Use HTMX for partial page updates and Alpine.js for interactivity. This file serves as the main entry point for your JavaScript, where you can import and initialize all your components and libraries.
+
+  Happy coding!
 
 */
 
-import Swup from "swup";
-import SwupHeadPlugin from "@swup/head-plugin";
-import SwupScriptsPlugin from "@swup/scripts-plugin";
+import htmx from "htmx.org";
+import Alpine from "alpinejs";
 
-// Import the scripts you need.
-import { updateActiveNavigation } from "./components/update-navigation.js";
-import { initMobileNav, closeMobileNav } from "./components/mobile-nav.js";
+// Import Stores & Components
+import { registerMobileMenuStore } from "./stores/mobileMenuStore.js";
+import { registerThemeStore } from "./stores/themeStore.js";
 import { initBlocks } from "./components/initblocks.js";
 import { initAnimations } from "./components/animation.js";
-import { initLightDarkToggle } from "./components/light-dark-toggle.js";
 
-import htmx from "htmx.org";
-window.htmx = htmx; // expose globally so WP-rendered HTML can find it
+// Global Exposure
+window.htmx = htmx;
+window.Alpine = Alpine;
 
+// Register Alpine Stores: This ensures that even if the page is slow, Alpine knows what the stores are.
+registerMobileMenuStore(Alpine);
+registerThemeStore(Alpine);
+
+// Initialize
 document.addEventListener("DOMContentLoaded", () => {
-  const swup = new Swup({
-    containers: ["#swup"],
-    plugins: [
-      new SwupHeadPlugin({
-        awaitAssets: true,
-        persistAssets: true,
-      }),
-      new SwupScriptsPlugin({
-        head: true,
-        body: true,
-        ignore: (script) => {
-          const src = script.getAttribute("src") || "";
-          return (
-            src.includes("wp-includes") ||
-            src.includes("api-fetch") ||
-            src.includes("preferences") ||
-            src.includes("data.min.js")
-          );
-        },
-      }),
-    ],
-  });
-
-  // Prevent FOUC.
-  document.documentElement.classList.add("swup-enabled");
-  document.documentElement.style.opacity = "";
-
-  // Navigation set up
-  function setupNav() {
-    initMobileNav();
-    closeMobileNav();
-    updateActiveNavigation();
-
-    // Close menu on every page change
-    document.body.classList.remove("menu-open");
-    const mobileNav = document.querySelector(".mobile-nav");
-    const menuToggle = document.querySelector(".menu-toggle");
-
-    if (mobileNav) mobileNav.classList.remove("mobile-nav--open");
-    if (menuToggle) {
-      menuToggle.classList.remove("menu-toggle--open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    }
-  }
-
+  // non-alpine fxns first.
   initBlocks();
   initAnimations();
-  initLightDarkToggle();
-  setupNav();
 
-  // Call functions again after each Swup page transition
-  swup.hooks.on("content:replace", () => {
-    window.scrollTo(0, 0);
-    setupNav();
-    initBlocks();
-    initAnimations();
-    initLightDarkToggle();
-
-    htmx.process(document.body);
-  });
-
-  // Close mobile nav when link is clicked
-  swup.hooks.on("link:click", () => {});
-
-  // Update navigation on page change
-  swup.hooks.on("page:view", () => {
-    setupNav();
-    initLightDarkToggle();
-  });
+  // Start Alpine LAST
+  Alpine.start();
 });
