@@ -12,7 +12,7 @@
 ?>
 		</div> <!-- .entry-content -->
 	</main>
-	<footer data-animate="fadeInUp" class="text-secondary mt-0">
+	<footer class="text-secondary mt-0">
 
 		<div class="w-full">
 			<div class="footer-bottom min-h-[300px] container px-[1rem] lg:px-[2.5rem] pt-[35px] lg:pb-[1rem]">

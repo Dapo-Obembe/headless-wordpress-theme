@@ -15,6 +15,11 @@
  * - Remove type='text/javascript' from script tags and replace single quotes with double quotes
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+
 /*
  * Clean up wp_head()
  *

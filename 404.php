@@ -5,11 +5,12 @@
  * @package TailPress
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+
 get_header(); ?>
-
-<main id="main" class="site-main" role="main">
-
-	<div class="container">
 
 		<section class="error-404 not-found">
 
@@ -25,9 +26,6 @@ get_header(); ?>
 			</div>
 
 		</section>
-
-	</div>
-
-</main>
+	
 
 <?php get_footer(); ?>

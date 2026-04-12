@@ -11,27 +11,24 @@
  * @package tailpress
  * @author Dapo Obembe | https://www.dapoobembe.com
  */
-if(!defined('ABSPATH')) exit;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 get_header();
 ?>
-   
-   <main id="main" class="site-main mt-0 mb-0" role="main">
-		<div class="entry-content ">
 
-		<?php
-		if ( have_posts() ) :
-			while ( have_posts() ) :
-				the_post();
+		<h1>FRONT PAGE</h1>
+		<button 
+			hx-get="<?php echo esc_url( home_url( '/wp-json/wp/v2/posts?per_page=1' ) ); ?>"
+			hx-target="#htmx-test"
+			hx-swap="innerHTML"
+		>
+			Test htmx
+		</button>
+		<div id="htmx-test">Response will appear here</div>
 
-				the_content();
-
-			endwhile;
-		endif;
-		?>
-				
-		</div> <!-- .entry-content -->
-	</main>
 
 <?php
 get_footer();

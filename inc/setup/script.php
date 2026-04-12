@@ -89,15 +89,18 @@ function tailpress_enqueue_assets() {
 			false
 		);
 
-		// Main JS entry.
-		wp_enqueue_script(
-			'vite-app',
-			VITE_DEV_SERVER_URL . '/assets/js/app.js',
-			array( 'vite-client' ),
-			null,
-			true
-		);
+		if ( ! is_admin() ) {
 
+			// Main JS entry.
+			wp_enqueue_script(
+				'vite-app',
+				VITE_DEV_SERVER_URL . '/assets/js/app.js',
+				array( 'vite-client' ),
+				null,
+				true
+			);
+
+		}
 	} else {
 		// Production Mode.
 		$manifest_path = get_stylesheet_directory() . '/dist/.vite/manifest.json';
@@ -128,13 +131,17 @@ function tailpress_enqueue_assets() {
 		if ( isset( $manifest['assets/js/app.js']['file'] ) ) {
 			$js_file = $manifest['assets/js/app.js']['file'];
 
-			wp_enqueue_script(
-				'tailpress-scripts',
-				get_stylesheet_directory_uri() . '/dist/' . $js_file,
-				array(),
-				THEME_VERSION,
-				true
-			);
+			if ( ! is_admin() ) {
+
+				wp_enqueue_script(
+					'tailpress-scripts',
+					get_stylesheet_directory_uri() . '/dist/' . $js_file,
+					array(),
+					THEME_VERSION,
+					true
+				);
+
+			}
 		}
 	}
 }

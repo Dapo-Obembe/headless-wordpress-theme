@@ -37,20 +37,13 @@ add_action( 'acf/init', 'tailpress_block_registration' );
  * block.json of the each block. Check the example block.
  */
 function register_script_for_block() {
-
-	// Register Swiper assets once.
-	wp_register_style( 'swiper-style', get_stylesheet_directory_uri() . '/assets/swiperjs/swiper-bundle.min.css', array(), null );
-	wp_register_script( 'swiper-script', get_stylesheet_directory_uri() . '/assets/swiperjs/swiper-bundle.min.js', array(), null, true );
-
 	$manifest_path = get_stylesheet_directory() . '/dist/manifest.json';
 
 	if ( file_exists( $manifest_path ) ) {
-
 		$manifest_json = file_get_contents( $manifest_path );
 		$manifest      = json_decode( $manifest_json, true );
 
 		if ( is_array( $manifest ) ) {
-
 			$css_file = null;
 			foreach ( $manifest as $entry ) {
 				if ( isset( $entry['file'] ) && str_ends_with( $entry['file'], '.css' ) ) {
@@ -73,12 +66,19 @@ function register_script_for_block() {
 			}
 		}
 	}
+}
+add_action( 'wp_enqueue_scripts', 'register_script_for_block' );
 
+/**
+ * Registers the Block Editor Scripts
+ *
+ * @return void
+ */
+function register_block_editor_scripts() {
 	$blocks_dir    = get_stylesheet_directory() . '/acf-blocks/';
 	$blocks_uri    = get_stylesheet_directory_uri() . '/acf-blocks/';
 	$block_folders = glob( $blocks_dir . '*', GLOB_ONLYDIR );
 
-	// Create an array to hold module handles.
 	$module_script_handles = array();
 
 	foreach ( $block_folders as $block_path ) {
@@ -89,7 +89,7 @@ function register_script_for_block() {
 		if ( file_exists( $script_path ) ) {
 			$script_handle = $block_name . '-script';
 
-			wp_register_script(
+			wp_enqueue_script(
 				$script_handle,
 				$script_uri,
 				array(),
@@ -97,7 +97,6 @@ function register_script_for_block() {
 				true
 			);
 
-			// Add this handle to our array.
 			$module_script_handles[] = $script_handle;
 		}
 	}
@@ -106,12 +105,9 @@ function register_script_for_block() {
 		add_filter(
 			'script_loader_tag',
 			function ( $tag, $handle, $src ) use ( $module_script_handles ) {
-				// Check if the current script handle is one of our block scripts.
 				if ( in_array( $handle, $module_script_handles, true ) ) {
-					// If it is, add type="module".
 					return str_replace( '<script', '<script type="module"', $tag );
 				}
-				// Otherwise, return the tag unmodified.
 				return $tag;
 			},
 			10,
@@ -119,5 +115,4 @@ function register_script_for_block() {
 		);
 	}
 }
-add_action( 'wp_enqueue_scripts', 'register_script_for_block' );
-add_action( 'admin_enqueue_scripts', 'register_script_for_block' );
+add_action( 'enqueue_block_editor_assets', 'register_block_editor_scripts' );

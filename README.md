@@ -1,36 +1,35 @@
 # TailPress - WordPress Theme Boilerplate
 
-A modern WordPress boilerplate that uses Vite, Swupjs and TailwindCSS boilerplate for building fast WordPress WordPress sites made and managed by [Dapo Obembe](https://www.dapoobembe.com). This lightweight, performance-focused WordPress boilerplate provides a solid foundation for custom WordPress theme development with TailwindCss, Vite, Swupjs and Advanced Custom Fields (ACF) integration.
+A modern WordPress boilerplate that uses Vite, HTMX, Swupjs and TailwindCSS boilerplate for building fast WordPress WordPress sites made and managed by [Dapo Obembe](https://www.dapoobembe.com). This lightweight, performance-focused WordPress boilerplate provides a solid foundation for custom WordPress theme development with TailwindCss, Vite, HTMX, Swupjs and Advanced Custom Fields (ACF) integration.
 
 There is no overly-complicated set up in the backend.
 
 ## Who is TailPress WordPress boilerplate for?
 
-This WordPress TailwindCSS boilerplate is for developers who would love to use Vite, Swupjs, and TailwindCss to build amazing Themes. The data are set up using ACF/SCF. You can either use classic approach or build blocks inside your theme.
-
-If I can do something with WordPress, is to ensure it is fast.
+This WordPress TailwindCSS boilerplate is for developers who would love to use Vite, Swupjs, HTMX, and TailwindCss to build amazing Themes. The data are set up using ACF/SCF. You can either use classic approach or build blocks inside your theme.
 
 ## Features
 
-- 🎨 TailwindCSS integration for utility-first styling
-- 🧩 Advanced Custom Fields (ACF) or Secure Custom Fields (SCF) support and integration
+- TailwindCSS integration for utility-first styling
+- Advanced Custom Fields (ACF) or Secure Custom Fields (SCF) support and integration
 - VITE for better bundling
 - Swupjs for SPA-like page transition
-- 📱 Responsive design out of the box
-- 🔍 SEO-friendly structure
-- 🔒 Security best practices
-- ⚡ Performance optimized
-- 💻 Developer-friendly architecture
-- 🧩 Simple and straightforward build process
+- HTMX to make AJAX call to the server
+- Responsive design out of the box
+- SEO-friendly structure
+- Security best practices
+- Performance optimized
+- Developer-friendly architecture
+- Simple and straightforward build process
 
 ## Requirements
 
-- WordPress 5.8+
+- WordPress 6.3+
 - PHP 7.4+
 - Node.js 14+
 - npm or yarn
-- Secure Custom Fields/Advanced Custom Fields plugin (PRO is needed if you want repeater fields and others)
-- Basic knowledge of PHP, JS, WordPress, TailwindCSS, Swupjs, and ACF
+- Secure Custom Fields/Advanced Custom Fields plugin
+- Basic knowledge of PHP, JS, WordPress, TailwindCSS, Swupjs, HTMX, and ACF
 
 ## Getting Started
 
@@ -240,6 +239,7 @@ module.exports = {
   plugins: [],
 };
 ```
+NOTE: Tailwind V4 does not use this anymore but in case classes in your files are not compiled.
 
 ### Advanced Custom Fields Integration
 
@@ -249,6 +249,8 @@ This boilerplate is built with ACF support in mind and includes:
 - Helper functions for ACF fields in the `inc/acf/` directory
 - Template parts that integrate with ACF flexible content fields
 - Examples of ACF field usage in various components
+
+Same thing whether its SCF or ACF.
 
 #### ACF Field Setup
 

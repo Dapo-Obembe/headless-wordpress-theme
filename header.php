@@ -66,6 +66,8 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 				
 			</nav>
 			
+			<?php get_template_part( 'template-parts/components/light-dark-toggle' ); ?>
+			
 			<!--Mobile Nav-->
 			<?php get_template_part( 'template-parts/components/mobile-nav' ); ?>
 		</div>

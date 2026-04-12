@@ -6,7 +6,9 @@
  *
  * @package TailPress
  */
-if(!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 // Template data.
 $social_icons = get_field( 'site_social_icons', 'option' );
@@ -23,7 +25,7 @@ $social_icons = get_field( 'site_social_icons', 'option' );
 				aria-label="<?php echo esc_attr( ucfirst( $item['network'] ) . ' ' . __( 'Link', 'tailpress' ) ); ?>"
 				target="_blank" rel="noopener">
 				<?php
-				the_svg(
+				echo the_svg(
 					$item['network'],
 					array(
 						'aria_hidden' => false,

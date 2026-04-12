@@ -2,7 +2,7 @@
  * Mobile nav JS
  */
 
-document.addEventListener("DOMContentLoaded", function () {
+export function initMobileNav() {
   const menuToggle = document.querySelector(".menu-toggle, .menu-toggle-light");
   const mobileNavContainer = document.querySelector(".mobile-nav");
 
@@ -26,4 +26,18 @@ document.addEventListener("DOMContentLoaded", function () {
     // Toggle menu toggle icon state
     menuToggle.classList.toggle("menu-toggle--open");
   });
-});
+}
+
+// Export function to close mobile nav
+export function closeMobileNav() {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mobileNavContainer = document.querySelector(".mobile-nav");
+
+  if (!menuToggle || !mobileNavContainer) return;
+
+  // Remove all open states
+  document.body.classList.remove("menu-open");
+  mobileNavContainer.classList.remove("mobile-nav--open");
+  menuToggle.classList.remove("menu-toggle--open");
+  menuToggle.setAttribute("aria-expanded", "false");
+}

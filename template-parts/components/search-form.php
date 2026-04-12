@@ -6,7 +6,9 @@
  *
  * @package TailPress
  */
-if(!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 ?>
 
@@ -17,7 +19,7 @@ if(!defined('ABSPATH')) exit;
 	</label>
 	<button type="submit" class="search-form__button">
 		<?php
-		the_svg(
+		echo the_svg(
 			'search',
 			array(
 				'height' => 20,

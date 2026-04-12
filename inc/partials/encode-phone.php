@@ -5,6 +5,10 @@
  * @package TailPress
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * This function encodes phone numbers.
  *

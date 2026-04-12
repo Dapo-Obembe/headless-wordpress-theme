@@ -5,6 +5,10 @@
  * @package TailPress
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 get_header(); ?>
 
 <main id="main" class="site-main" role="main">
@@ -25,15 +29,19 @@ get_header(); ?>
 				<div class="search-result-posts">
 
 				<?php
-				while ( have_posts() ) { ?>
-					<?php the_post(); 
+				while ( have_posts() ) {
+					?>
+					<?php
+					the_post();
 
-					get_template_part( 'templates/content', 'search' ); ?>
+					get_template_part( 'templates/content', 'search' );
+					?>
 
-				<?php }?>
+				<?php } ?>
 				</div>
 
-				<?php print_numeric_pagination();
+				<?php
+				print_numeric_pagination();
 				?>
 
 				<?php else : ?>

@@ -5,6 +5,11 @@
  * @package TailPress
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+
 ?>
 
 <section class="no-results not-found">
