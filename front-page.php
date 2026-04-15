@@ -20,14 +20,44 @@ get_header();
 ?>
 
 		<h1>FRONT PAGE</h1>
-		<button 
-			hx-get="<?php echo esc_url( home_url( '/wp-json/wp/v2/posts?per_page=1' ) ); ?>"
-			hx-target="#htmx-test"
-			hx-swap="innerHTML"
-		>
-			Test htmx
-		</button>
+
+		<!-- Example of using the UI helper to render a button with HTMX attributes. -->
+		<?php
+			veloce_ui(
+				'ui/button',
+				array(
+					'label' => 'Load Post JSON',
+					'type'  => 'primary',
+					'attr'  => 'hx-get="/wp-json/wp/v2/posts?per_page=1" hx-target="#htmx-test"',
+				)
+			);
+			?>
+
 		<div id="htmx-test">Response will appear here</div>
+
+		<?php
+		veloce_ui(
+			'ui/button',
+			array(
+				'label'    => 'View All Posts',
+				'url'      => get_post_type_archive_link( 'post' ),
+				'type'     => 'outline',
+				'icon'     => 'arrow-right',
+				'icon_pos' => 'right',
+			)
+		);
+		?>
+
+	<div id="user-display" class="mt-10">
+		<p>Click below to load user data...</p>
+	</div>
+
+	<button 
+		hx-get="<?php echo esc_url( rest_url( 'veloce/v1/load-user?id=1' ) ); ?>" 
+		hx-target="#user-display"
+		class="mt-4 bg-black text-white px-6 py-2 rounded">
+		Load Admin Profile
+	</button>
 
 
 <?php

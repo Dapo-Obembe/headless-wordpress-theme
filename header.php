@@ -48,8 +48,47 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 	
 </head>
 
-<body <?php body_class(); ?>>
+<body <?php body_class(); ?>
+	hx-boost="true"
+	hx-config='{"defaultSettleDelay":400}'
+	x-data="{ loading: false }" 
+	@htmx:before-request="loading=true"
+	@htmx:after-on-load="setTimeout(() => loading = false, 400)"
+	>
 	<?php wp_body_open(); ?>
+
+	<!--Global Loading overlay. -->
+	<div 
+		x-show="loading"
+		x-transition:enter="transition translate-y-10 opacity-0 ease-out duration-200"
+		x-transition:enter-start="translate-y-10 opacity-0"
+		x-transition:enter-end="translate-y-0 opacity-100"
+		x-transition:leave="transition translate-y-0 opacity-100 ease-in duration-200"
+		x-transition:leave-start="translate-y-0 opacity-100"
+		x-transition:leave-end="translate-y-10 opacity-0"
+		class="fixed inset-0 z-[99999] flex items-center justify-center bg-primary/80 backdrop-blur-xl"
+		style="display: none;"
+	>
+	
+		<div class="flex flex-col justify-center items-center gap-4">
+			<div class="text-white"> 
+			<?php
+				echo the_svg(
+					'arrow-right',
+					array(
+						'class'  => 'w-12 h-12 animate-spin',
+						'width'  => '48',
+						'height' => '48',
+					)
+				);
+				?>
+			</div>
+			<p class="text-sm font-bold tracking-widest uppercase text-secondary">Loading...</p>
+		</div>
+
+		
+	</div>
+
 
 	<header class="min-h-20 flex items-center pb-0 border-b-2 border-secondary bg-primary sticky z-99999 top-0 px-4 lg:px-10">
 		<div class="container mx-auto flex justify-between items-center">

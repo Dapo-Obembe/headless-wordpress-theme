@@ -5,8 +5,7 @@
   @version 1.0.0
   @since 1.0.0
 
-  ADVICE: Use HTMX for partial page updates and Alpine.js for interactivity. This file serves as the main entry point for your JavaScript, where you can import and initialize all your components and libraries.
-
+  ADVICE: Use HTMX for partial page updates and Alpine.js for interactivity.
   Happy coding!
 
 */
@@ -24,7 +23,8 @@ import { initAnimations } from "./components/animation.js";
 window.htmx = htmx;
 window.Alpine = Alpine;
 
-// Register Alpine Stores: This ensures that even if the page is slow, Alpine knows what the stores are.
+// Register Alpine Stores: 
+// This ensures that even if the page is slow, Alpine knows what the stores are.
 registerMobileMenuStore(Alpine);
 registerThemeStore(Alpine);
 
