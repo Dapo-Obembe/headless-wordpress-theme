@@ -24,7 +24,8 @@ $user = $args['user'];
 	</div>
 	
 	<?php
-	// NESTING: Use the UI helper INSIDE the HTMX fragment!. This allows you to include static UI components (like buttons) within your dynamic HTMX responses, keeping your code organized and reusable.
+	// NESTING: Use the UI helper INSIDE the HTMX fragment!.
+	// This allows you to include static UI components (like buttons) within your dynamic HTMX responses, keeping your code organized and reusable.
 	veloce_ui(
 		'ui/button',
 		array(

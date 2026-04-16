@@ -6,6 +6,7 @@
  *
  * @package TailPress
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

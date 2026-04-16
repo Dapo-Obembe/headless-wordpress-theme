@@ -28,12 +28,17 @@ get_header();
 				array(
 					'label' => 'Load Post JSON',
 					'type'  => 'primary',
-					'attr'  => 'hx-get="/wp-json/wp/v2/posts?per_page=1" hx-target="#htmx-test"',
+					'attr'  => 'hx-get="/wp-json/wp/v2/posts?per_page=1" 
+								hx-target="#htmx-test" 
+								hx-swap="innerHTML" 
+								hx-trigger="click once"
+								hx-on::after-request="this.setAttribute(\'disabled\', \'true\'); this.innerText=\'Loaded\';"',
 				)
 			);
 			?>
 
-		<div id="htmx-test">Response will appear here</div>
+			<div id="htmx-test">Response will appear here</div>
+
 
 		<?php
 		veloce_ui(
@@ -48,13 +53,15 @@ get_header();
 		);
 		?>
 
-	<div id="user-display" class="mt-10">
+	<div id="user-display" style="view-transition-name: user-card;" class="mt-10">
 		<p>Click below to load user data...</p>
 	</div>
 
 	<button 
 		hx-get="<?php echo esc_url( rest_url( 'veloce/v1/load-user?id=1' ) ); ?>" 
 		hx-target="#user-display"
+		hx-on::after-request="this.setAttribute('disabled', 'true'); this.innerText='Loaded Admin Profile!';"
+		hx-swap="innerHTML transition:true"
 		class="mt-4 bg-black text-white px-6 py-2 rounded">
 		Load Admin Profile
 	</button>

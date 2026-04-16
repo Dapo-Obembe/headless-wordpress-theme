@@ -3,6 +3,7 @@
 /* Your custom CSS files */
 @import "./utilities.css";
 @import "./components/index.css";
+@import "./pages/index.css";
 
 @theme {
   --color-primary: #b9ff66;
@@ -19,6 +20,7 @@
 
   /* Specify animations here. Useful mostly for above-the-fold */
   --animate-fadeInUp: fadeInUp 0.8s ease-in forwards;
+  --animate-fadeInDown: fadeInDown 0.8s ease-in forwards;
   --animate-zoomIn: zoomIn 0.8s ease-out forwards;
   --animate-slideInRight: slideInRight 0.8s forwards linear;
   --animate-slideInLeft: slideInLeft 0.8s forwards linear;
@@ -40,14 +42,14 @@ body {
   }
 
   &:not(.wp-admin) {
-    [data-animate] {
+    [data-reveal] {
       opacity: 0;
     }
 
-    [class^="animate-"],
-    [class*=" animate-"] {
+    /* [class^="reveal-"],
+    [class*=" reveal-"] {
       opacity: 0;
-    }
+    } */
   }
 }
 

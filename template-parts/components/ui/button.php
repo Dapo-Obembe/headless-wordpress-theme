@@ -3,7 +3,7 @@
  * VeloceWP Button Component
  * Handles both Anchor Tags and Buttons
  *
- * This template part is designed to be flexible for use in both static UI components and dynamic HTMX fragments. It accepts parameters for label, URL, type, additional classes, and custom attributes, allowing it to adapt to various use cases across the theme. Whether you're rendering a button on the initial page load or including it within an HTMX response, this component can handle both scenarios seamlessly.
+ * This template part is designed to be flexible for use in both static UI components and dynamic HTMX fragments.
  *
  * Parameters:
  * - label (string): The text to display on the button.
@@ -11,11 +11,13 @@
  * - type (string, optional): The style variant of the button (e.g., 'primary', 'secondary', 'outline', 'ghost'). Defaults to 'primary'.
  * - class (string, optional): Additional Tailwind CSS classes to apply to the button for further customization.
  * - attr (string, optional): Custom attributes for HTMX or ARIA, allowing for enhanced interactivity and accessibility.
+ *
  * Style Map:
  * - primary: Blue background with white text, suitable for main actions.
  * - secondary: Dark background with white text, suitable for secondary actions.
  * - outline: Transparent background with colored border and text.
  * - ghost: Transparent background with subtle hover effect.
+ *
  * Usage:
  * - Static UI: `veloce_ui( 'ui/button', array( 'label' => 'Click Me', 'type' => 'primary' ) );`
  * - HTMX Fragment: `veloce_fragment( 'ui/button', array( 'label' => 'Load More', 'type' => 'outline', 'attr' => 'hx-get="/load-more" hx-target="#content"' ), false );`
@@ -62,7 +64,7 @@ $href       = $url ? 'href="' . esc_url( $url ) . '"' : 'type="button"';
 	// Render icon on the left.
 	if ( $icon && 'left' === $icon_pos ) {
 		// We MUST echo it because the_svg() returns a string.
-		echo the_svg( $icon, array( 'class' => 'w-5 h-5' ) );
+		echo the_svg( $icon, array( 'class' => 'w-5 h-5' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped.
 	}
 	?>
 
@@ -71,7 +73,7 @@ $href       = $url ? 'href="' . esc_url( $url ) . '"' : 'type="button"';
 	<?php
 	// Render icon on the right.
 	if ( $icon && 'right' === $icon_pos ) {
-		echo the_svg( $icon, array( 'class' => 'w-5 h-5' ) );
+		echo the_svg( $icon, array( 'class' => 'w-5 h-5' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped.
 	}
 	?>
 </<?php echo $button_tag; ?>>

@@ -23,7 +23,7 @@ import { initAnimations } from "./components/animation.js";
 window.htmx = htmx;
 window.Alpine = Alpine;
 
-// Register Alpine Stores: 
+// Register Alpine Stores:
 // This ensures that even if the page is slow, Alpine knows what the stores are.
 registerMobileMenuStore(Alpine);
 registerThemeStore(Alpine);
@@ -36,4 +36,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Start Alpine LAST
   Alpine.start();
+});
+
+// Enable View Transitions for HTMX content swaps  globally.
+htmx.config.globalViewTransitions = false;
+
+// Re-run animations after HTMX content load. BECAUSE HTMX Boost is used.
+// If you choose not to use HTMX boost, you can remove this listener and the related HTMX attributes in header.php.
+document.addEventListener("htmx:afterOnLoad", () => {
+  requestAnimationFrame(() => {
+    initAnimations();
+  });
 });

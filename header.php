@@ -57,8 +57,19 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 	>
 	<?php wp_body_open(); ?>
 
-	<!--Global Loading overlay. -->
+	<!--Global Loading overlay. Remove the one you don't want or keep both -->
+	
 	<div 
+		x-show="loading" 
+		x-transition:enter="transition-all ease-out duration-500"
+		x-transition:enter-start="opacity-0 scale-x-0"
+		x-transition:enter-end="opacity-100 scale-x-100"
+		class="fixed top-0 left-0 right-0 h-1 bg-red-600 z-[999999] origin-left no-observer"
+		style="display: none; opacity: 1 !important;"
+	></div>
+
+	
+	<!-- <div 
 		x-show="loading"
 		x-transition:enter="transition translate-y-10 opacity-0 ease-out duration-200"
 		x-transition:enter-start="translate-y-10 opacity-0"
@@ -66,33 +77,37 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 		x-transition:leave="transition translate-y-0 opacity-100 ease-in duration-200"
 		x-transition:leave-start="translate-y-0 opacity-100"
 		x-transition:leave-end="translate-y-10 opacity-0"
-		class="fixed inset-0 z-[99999] flex items-center justify-center bg-primary/80 backdrop-blur-xl"
+		class="fixed inset-0 z-99999 flex items-center justify-center bg-primary backdrop-blur-xl"
 		style="display: none;"
 	>
 	
 		<div class="flex flex-col justify-center items-center gap-4">
 			<div class="text-white"> 
 			<?php
-				echo the_svg(
-					'arrow-right',
-					array(
-						'class'  => 'w-12 h-12 animate-spin',
-						'width'  => '48',
-						'height' => '48',
-					)
-				);
-				?>
+				// echo the_svg(
+				// 'loader',
+				// array(
+				// 'class'  => 'w-12 h-12 animate-spin',
+				// 'width'  => '48',
+				// 'height' => '48',
+				// )
+				// );
+			?>
 			</div>
 			<p class="text-sm font-bold tracking-widest uppercase text-secondary">Loading...</p>
 		</div>
 
 		
-	</div>
+	</div> 
+	-- >
 
 
-	<header class="min-h-20 flex items-center pb-0 border-b-2 border-secondary bg-primary sticky z-99999 top-0 px-4 lg:px-10">
+	
+
+	<!-- HEADER -->
+	<header class="min-h-20 flex items-center pb-0 border-b-2 border-secondary bg-primary sticky z-99999 top-0 px-4 lg:px-10" style="view-transition-name: main-header;">
 		<div class="container mx-auto flex justify-between items-center">
-			<!-- Logo -->
+			
 			<div class="site-logo">
 				<?php if ( has_custom_logo() ) : ?>
 					<?php the_custom_logo(); ?>
@@ -125,3 +140,4 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 	</header>
 	<main id="main" class="site-main mt-0 mb-0" role="main">
 		<div class="entry-content">
+			

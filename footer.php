@@ -15,7 +15,7 @@
 	<footer class="text-secondary mt-0">
 
 		<div class="w-full">
-			<div class="footer-bottom min-h-[300px] container px-[1rem] lg:px-[2.5rem] pt-[35px] lg:pb-[1rem]">
+			<div data-reveal="fadeInUp" class="footer-bottom min-h-[300px] container px-[1rem] lg:px-[2.5rem] pt-[35px] lg:pb-[1rem]">
 				<div class="left site-logo mb-8 flex flex-col gap-8 justify-between items-center">
 					<?php if ( has_custom_logo() ) : ?>
 						<?php the_custom_logo(); ?>
