@@ -2,38 +2,41 @@
 /**
  * Related Posts Template.
  *
- * @package tailpress-boilerplate
+ * @package VeloceWP
+ * @author Dapo Obembe <https://www.dapoobembe.com>
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$post_id           = get_the_ID();
-$current_post_type = get_post_type( $post_id );
+$related_post_id   = get_the_ID();
+$current_post_type = get_post_type( $related_post_id );
 
-// Get categories or tags if no categories exist
-$categories = get_the_category( $post_id );
+// Get categories or tags if no categories exist.
+$categories = get_the_category( $related_post_id );
 $cat_ids    = ! empty( $categories ) ? wp_list_pluck( $categories, 'term_id' ) : array();
 
-// Fallback image URL
-$fallback_url = 'https://www.TailPresstips.com/wp-content/uploads/2025/02/no-thumbnail.webp';
+// Fallback image URL.
+$fallback_url = get_theme_file_uri( '/assets/images/thumbnail-placeholder.webp' );
 
-// Query arguments
+
+// Query arguments.
 $query_args = array(
 	'post_type'           => $current_post_type,
-	'post__not_in'        => array( $post_id ),
+	'post__not_in'        => array( $related_post_id ),
 	'posts_per_page'      => 3,
 	'post_status'         => 'publish',
 	'orderby'             => 'rand',
 	'ignore_sticky_posts' => true,
 );
 
-// Only add category filter if we have categories
+// Only add category filter if we have categories.
 if ( ! empty( $cat_ids ) ) {
 	$query_args['category__in'] = $cat_ids;
 } else {
-	// Fallback to tags if no categories
-	$tags = get_the_tags( $post_id );
+	// Fallback to tags if no categories.
+	$tags = get_the_tags( $related_post_id );
 	if ( $tags ) {
 		$query_args['tag__in'] = wp_list_pluck( $tags, 'term_id' );
 	}
@@ -44,12 +47,13 @@ $related_posts = new WP_Query( $query_args );
 if ( $related_posts->have_posts() ) : ?>
 	<section class="related-posts w-full bg-secondary py-16 px-[1rem] lg:px-[2.5rem]">
 		<div class="container">
+			<!-- Modify this title based on your post types -->
 			<?php
-			$title = ( $current_post_type === 'work' )
-				? __( 'Related Works', 'tailpress' )
-				: __( 'Related Posts', 'tailpress' );
+			$section_title = ( 'work' === $current_post_type )
+				? __( 'Related Works', 'velocewp' )
+				: __( 'Related Posts', 'velocewp' );
 			?>
-			<h2 class="related-posts__title text-white text-2xl lg:text-4xl font-bold mb-6"><?php echo esc_html( $title ); ?></h2>
+			<h2 class="related-posts__title text-white text-2xl lg:text-4xl font-bold mb-6"><?php echo esc_html( $section_title ); ?></h2>
 			
 			<div data-animate="fadeInUp" class="w-full flex flex-nowrap gap-4 overflow-auto">
 				<?php

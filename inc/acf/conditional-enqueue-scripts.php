@@ -4,7 +4,7 @@
  *
  * This is to avoid loading block scripts when the block is not used.
  *
- * @package TailPress
+ * @package VeloceWP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

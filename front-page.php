@@ -8,7 +8,7 @@
  *
  * @link https://codex.wordpress.org/Template_Hierarchy
  *
- * @package tailpress
+ * @package VeloceWP
  * @author Dapo Obembe | https://www.dapoobembe.com
  */
 

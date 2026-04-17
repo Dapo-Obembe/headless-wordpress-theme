@@ -2,9 +2,11 @@
 /**
  * Displays numeric pagination on archive pages.
  *
- * @package TailPress
+ * @package VeloceWP
  */
-if(!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Displays numeric pagination on archive pages.

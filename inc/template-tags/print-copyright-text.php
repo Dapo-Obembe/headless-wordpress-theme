@@ -2,9 +2,11 @@
 /**
  * Echo the copyright text saved in the Advanced Custom Fields options.
  *
- * @package TailPress
+ * @package VeloceWP
  */
-if(!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Echo the copyright text saved in the Advanced Custom Fields options.

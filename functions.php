@@ -4,7 +4,7 @@
  *
  * @link https://developer.wordpress.org/themes/basics/theme-functions/
  *
- * @package TailPress
+ * @package VeloceWP
  * @since 1.0
  */
 
@@ -47,7 +47,7 @@ function include_inc_files() {
 	}
 }
 
-include_inc_files();
+add_action( 'after_setup_theme', 'include_inc_files' );
 
 /**
  * NOTE: Developer, do not add any custom functions in this file.

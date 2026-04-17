@@ -2,7 +2,7 @@
 /**
  * Light and Dark mode toggle.
  *
- * @package TailPress
+ * @package VeloceWP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

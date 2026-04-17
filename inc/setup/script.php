@@ -2,7 +2,7 @@
 /**
  * Theme scripts and styles declarations.
  *
- * @package TailPress
+ * @package VeloceWP
  *
  * @author Dapo Obembe <https://www.dapoobembe.com>
  */
@@ -58,9 +58,9 @@ function is_vite_dev_server_running() {
 /**
  * Enqueues assets for development or production.
  *
- * @package TailPress
+ * @package VeloceWP
  */
-function tailpress_enqueue_assets() {
+function velocewp_enqueue_assets() {
 
 	if ( ! is_admin() ) {
 		// Enqueue Fonts only on the frontend.
@@ -121,7 +121,7 @@ function tailpress_enqueue_assets() {
 			$css_file = $manifest['assets/css/input.css']['file'];
 
 			wp_enqueue_style(
-				'tailpress-styles',
+				'velocewp-styles',
 				get_stylesheet_directory_uri() . '/dist/' . $css_file,
 				array(),
 				THEME_VERSION
@@ -135,7 +135,7 @@ function tailpress_enqueue_assets() {
 			if ( ! is_admin() ) {
 
 				wp_enqueue_script(
-					'tailpress-scripts',
+					'velocewp-scripts',
 					get_stylesheet_directory_uri() . '/dist/' . $js_file,
 					array(),
 					THEME_VERSION,
@@ -146,8 +146,8 @@ function tailpress_enqueue_assets() {
 		}
 	}
 }
-add_action( 'wp_enqueue_scripts', 'tailpress_enqueue_assets' );
-add_action( 'enqueue_block_editor_assets', 'tailpress_enqueue_assets' );
+add_action( 'wp_enqueue_scripts', 'velocewp_enqueue_assets' );
+add_action( 'enqueue_block_editor_assets', 'velocewp_enqueue_assets' );
 
 /**
  * Adds type="module" to the scripts.
@@ -157,18 +157,18 @@ add_action( 'enqueue_block_editor_assets', 'tailpress_enqueue_assets' );
  * @param string $tag the tag being selected.
  * @param string $handle The script handle used in enqueuing it.
  */
-function tailpress_add_type_module( $tag, $handle ) {
-	$module_handles = array( 'tailpress-scripts', 'vite-client', 'vite-css', 'vite-app' );
+function velocewp_add_type_module( $tag, $handle ) {
+	$module_handles = array( 'velocewp-scripts', 'vite-client', 'vite-css', 'vite-app' );
 
 	if ( in_array( $handle, $module_handles, true ) ) {
 		$tag = str_replace( '<script', '<script type="module"', $tag );
 
 		// Add data-swup-ignore-script only to main app.
-		if ( 'tailpress-scripts' === $handle || 'vite-app' === $handle ) {
+		if ( 'velocewp-scripts' === $handle || 'vite-app' === $handle ) {
 			$tag = str_replace( '<script type="module"', '<script type="module" data-swup-ignore-script', $tag );
 		}
 	}
 
 	return $tag;
 }
-add_filter( 'script_loader_tag', 'tailpress_add_type_module', 10, 2 );
+add_filter( 'script_loader_tag', 'velocewp_add_type_module', 10, 2 );

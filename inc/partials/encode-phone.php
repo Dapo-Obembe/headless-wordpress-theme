@@ -2,7 +2,7 @@
 /**
  * Encode phone numbers, similar to antispambot for email.
  *
- * @package TailPress
+ * @package VeloceWP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

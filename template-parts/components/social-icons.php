@@ -4,7 +4,7 @@
  *
  * This template is used for displaying the social icons.
  *
- * @package TailPress
+ * @package VeloceWP
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -22,7 +22,7 @@ $social_icons = get_field( 'site_social_icons', 'option' );
 
 			<a class="social-icons__item"
 				href="<?php echo esc_url( $item['url'] ); ?>"
-				aria-label="<?php echo esc_attr( ucfirst( $item['network'] ) . ' ' . __( 'Link', 'tailpress' ) ); ?>"
+				aria-label="<?php echo esc_attr( ucfirst( $item['network'] ) . ' ' . __( 'Link', 'velocewp' ) ); ?>"
 				target="_blank" rel="noopener">
 				<?php
 				echo the_svg(

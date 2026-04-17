@@ -2,7 +2,7 @@
 /**
  * Filters
  *
- * @package TailPress
+ * @package VeloceWP
  *
  * @author Dapo Obembe <https://https://dapoobembe.com>
  * @since 1.0.0
@@ -20,7 +20,7 @@ add_filter(
 	'the_title',
 	function ( $title ) {
 		if ( ! is_admin() && empty( $title ) ) {
-			$title = _x( '(No title)', 'Used if posts or pages has no title', 'tailpress' );
+			$title = _x( '(No title)', 'Used if posts or pages has no title', 'velocewp' );
 		}
 
 		return $title;
@@ -87,7 +87,7 @@ add_filter( 'comment_form_default_fields', 'remove_comment_form_website_field' )
  *
  * PURSPOSE: Ability to do e.g body.page-login{} and the styles applied only when the body has that class
  */
-function tailpress_add_prefixed_page_slug_body_class( $classes ) {
+function velocewp_add_prefixed_page_slug_body_class( $classes ) {
 	// Skip home, front page, single posts, and archives
 	if ( is_front_page() || is_home() || is_post_type_archive() ) {
 		return $classes;
@@ -106,4 +106,4 @@ function tailpress_add_prefixed_page_slug_body_class( $classes ) {
 
 	return $classes;
 }
-add_filter( 'body_class', 'tailpress_add_prefixed_page_slug_body_class' );
+add_filter( 'body_class', 'velocewp_add_prefixed_page_slug_body_class' );

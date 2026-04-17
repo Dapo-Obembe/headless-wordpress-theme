@@ -2,7 +2,7 @@
 /**
  * Share buttons.
  *
- * @package TailPress
+ * @package VeloceWP
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

@@ -4,9 +4,11 @@
  *
  * Enable or disable certain functionality to harden WordPress.
  *
- * @package TailPress
+ * @package VeloceWP
  */
-if(!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Remove generator meta tags.

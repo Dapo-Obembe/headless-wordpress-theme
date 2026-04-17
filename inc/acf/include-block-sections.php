@@ -4,7 +4,7 @@
  *
  * Useful for blocks that are used as a full page.
  *
- * @package TailPress
+ * @package VeloceWP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

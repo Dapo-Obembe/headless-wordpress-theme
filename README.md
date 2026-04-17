@@ -1,21 +1,20 @@
-# TailPress - WordPress Theme Boilerplate
+# velocewp - WordPress Theme Boilerplate
 
-A modern WordPress boilerplate that uses Vite, HTMX, Swupjs and TailwindCSS boilerplate for building fast WordPress WordPress sites made and managed by [Dapo Obembe](https://www.dapoobembe.com). This lightweight, performance-focused WordPress boilerplate provides a solid foundation for custom WordPress theme development with TailwindCss, Vite, HTMX, Swupjs and Advanced Custom Fields (ACF) integration.
+A modern WordPress theme boilerplate that uses WHAT stack for building fast WordPress WordPress sites made and managed by [Dapo Obembe](https://www.dapoobembe.com). This lightweight, performance-focused WordPress boilerplate provides a solid foundation for custom WordPress theme development with WordPress, HTMX, Alpinejs and TailwindCSS.
 
-There is no overly-complicated set up in the backend.
+## Who is VELOCEWP WordPress boilerplate for?
 
-## Who is TailPress WordPress boilerplate for?
-
-This WordPress TailwindCSS boilerplate is for developers who would love to use Vite, Swupjs, HTMX, and TailwindCss to build amazing Themes. The data are set up using ACF/SCF. You can either use classic approach or build blocks inside your theme.
+This WHAT stack WordPress boilerplate is for WordPress developers (users of WordPress who actually code) who are not fans of pagebuilders.
 
 ## Features
 
-- TailwindCSS integration for utility-first styling
-- Advanced Custom Fields (ACF) or Secure Custom Fields (SCF) support and integration
-- VITE for better bundling
-- Swupjs for SPA-like page transition
+- WordPress (WP functions, APIs and all)
 - HTMX to make AJAX call to the server
-- Responsive design out of the box
+- Alpinejs for interactivity
+- TailwindCSS integration for utility-first styling
+- VITE for better bundling
+- Advanced Custom Fields (ACF) or Secure Custom Fields (SCF) support and integration
+- Supports Theme updates if you are using it for your clients
 - SEO-friendly structure
 - Security best practices
 - Performance optimized
@@ -29,7 +28,7 @@ This WordPress TailwindCSS boilerplate is for developers who would love to use V
 - Node.js 14+
 - npm or yarn
 - Secure Custom Fields/Advanced Custom Fields plugin
-- Basic knowledge of PHP, JS, WordPress, TailwindCSS, Swupjs, HTMX, and ACF
+- Basic knowledge of PHP, JS, WordPress, TailwindCSS, Alpinejs, HTMX, and ACF
 
 ## Getting Started
 
@@ -39,7 +38,7 @@ This WordPress TailwindCSS boilerplate is for developers who would love to use V
 
    ```bash
    cd wp-content/themes/
-   git clone https://github.com/Dapo-Obembe/tailpress.git your-theme-name
+   git clone https://github.com/Dapo-Obembe/velocewp.git your-theme-name
    cd your-theme-name
    ```
 
@@ -49,7 +48,13 @@ This WordPress TailwindCSS boilerplate is for developers who would love to use V
    npm install
    ```
 
-3. Update `style.css` with your theme information:
+3. Install composer dependencies:
+
+   ```bash
+   composer install
+   ```
+
+4. Update `style.css` with your theme information:
 
    ```css
    /*
@@ -65,9 +70,9 @@ This WordPress TailwindCSS boilerplate is for developers who would love to use V
    */
    ```
 
-4. Ensure ACF PRO or Secured Custom Fields is installed and activated.
+5. Ensure ACF PRO or Secured Custom Fields is installed and activated.
 
-5. Activate the theme in the WordPress admin panel.
+6. Activate the theme in the WordPress admin panel.
 
 ## WPCS and PHPCS Setup
 
@@ -98,12 +103,12 @@ If you want your code (for theme) to follow the WPCS (WordPress Coding standards
    ```
 
 ````
-5. Ensure you install these plugins: PHPCS by Shevaua and PHP Sniffer by wongjn
-6. Edit your VSCODE Settings.json and paste this somewhere:
+6. Ensure you install these plugins: PHPCS by Shevaua and PHP Sniffer by wongjn
+7. Edit your VSCODE Settings.json and paste this somewhere:
         "[php]": {
             "editor.defaultFormatter": "wongjn.php-sniffer"
         },
-7. Restart your VSCODE and your WPC and PHPCS should be working.
+8. Restart your VSCODE and your WPC and PHPCS should be working.
 
 ## Development Workflow
 
@@ -143,9 +148,10 @@ your-theme-name/
 │   ├── assets/             # Contains the bundled scripts and styles
 |   |-- icons/
 ├── inc/                    # PHP includes
-│   ├── partials/           # Reusable functions for items like buttons, img, etc
+│   ├── partials/           # Reusable functions for items like img, etc
 │   ├── custom-functions/   # Custom functions that act independently of the theme templates
 │   ├── google-recaptcha/   # Google recaptcha setup
+│   ├── htmx-routes/        # HTMX REST API Endpoints
 │   ├── head-and-footer-codes/ # Adds codes/tags to the theme head
 │   ├── post-types/         # Register all your post types
 │   ├── shortcodes/         # Shortcodes used in the theme
@@ -160,13 +166,14 @@ your-theme-name/
 │   └── swiperjs/           # SwiperJs files
 │   └── sprite.svg          # Sprite for your svg icons
 ├── template-parts/         # Template partials for modularization
-│   ├── components/         # Component template parts. Modify as you like
+│   ├── components/         # Component template parts.
+│   ├── htmx/               # HTMX parts. Good for swapping
 ├── functions.php           # Theme functions
 ├── index.php               # Main template file/Blog Archive
 ├── front-page.php          # Home page (if you set static homepage)
 ├── header.php              # Header template
 ├── footer.php              # Footer template
-├── sidebar.php             # Sidebar template
+├── sidebar.php             # Sidebar template. Useful for blog pages.
 ├── page.php                # Page template
 ├── single.php              # Single post template
 ├── archive.php             # Archive template
@@ -198,7 +205,7 @@ to accommodate blocks. E.g, see the style of the index.php below that support us
  *
  * @link https://codex.wordpress.org/Template_Hierarchy
  *
- * @package TailPress
+ * @package VeloceWP
  */
 
 get_header();
@@ -239,6 +246,7 @@ module.exports = {
   plugins: [],
 };
 ```
+
 NOTE: Tailwind V4 does not use this anymore but in case classes in your files are not compiled.
 
 ### Advanced Custom Fields Integration
@@ -289,7 +297,8 @@ The theme uses WordPress hooks for extensibility. Check files in `inc/filters/` 
 - Use modern ES6+ syntax
 - Split code into modular components
 - Use event delegation for better performance
-- Avoid jQuery when possible (use vanilla JS)
+- Avoid jQuery at all cost
+- Use Alpinejs for interactivity
 
 ## Performance Optimization
 
@@ -307,13 +316,18 @@ The theme uses WordPress hooks for extensibility. Check files in `inc/filters/` 
 - No sensitive information in public-facing files
 - Google reCAPTCHA integration for forms
 
+## Theme Updates
+
+This is handled by YahnisElsts's approach. Check the inc/theme-update-checker and inc/setup/update-checker.
+If you want to do auto update for your clients from your server, consult me here: hello@dapoobembe.com
+
 ## Troubleshooting
 
 ### Common Issues
 
 - **CSS not updating**: Clear browser cache or run `npm run build` again
 - **PHP errors**: Check the WordPress debug log
-- **Node errors**: Delete `node_modules` and run `npm install` again
+- **Node errors**: Delete `node_modules` and run `npm install` again or install using GitBash (if on Windows)
 - **ACF fields not showing**: Check if ACF Pro is activated and fields are properly registered
 
 ## Contributing
@@ -328,9 +342,11 @@ This project is licensed under the GPL v2 or later.
 
 - Built by [Dapo Obembe]: https://www.dapoobembe.com
 - TailwindCSS: https://tailwindcss.com
+- HTMX: https://htmx.org
+- ALPINEJS: https://alpinejs.dev
 - WordPress: https://wordpress.org
 - Secure Custom Fields: https://developer.wordpress.org/secure-custom-fields/
 
 ## Contact
 
-For support or inquiries, please contact [obembedapo@gmail.com].
+For support or inquiries, please contact [hello@dapoobembe.com].

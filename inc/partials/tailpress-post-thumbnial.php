@@ -13,7 +13,7 @@
  *
  * Use inside a figure tag if you want.
  * <figure class="h-[240px] overflow-hidden mb-0">
- *  <?php echo tailpress_post_thumbnail(); ?>
+ *  <?php echo velocewp_post_thumbnail(); ?>
  * </figure>
  */
 
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * This function is used to dynamically use CPT images in the loops.
  */
-function tailpress_post_thumbnail(
+function velocewp_post_thumbnail(
 	$post_id = null,
 	$size = 'full',
 	$image_class = 'w-full h-full object-cover scale-100 group-hover:scale-[1.095] duration-500 ease-in',
@@ -59,7 +59,7 @@ function tailpress_post_thumbnail(
 		$image_url = get_theme_file_uri( '/assets/images/thumbnail-placeholder.webp' );
 		$srcset    = '';
 		$sizes     = '';
-		$alt       = __( 'No image available', 'tailpress' );
+		$alt       = __( 'No image available', 'velocewp' );
 		$width     = 1200;
 		$height    = 800;
 	}

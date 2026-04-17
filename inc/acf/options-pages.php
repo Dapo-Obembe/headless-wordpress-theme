@@ -4,7 +4,7 @@
  *
  * You can create more options here, developer.
  *
- * @package TailPress
+ * @package VeloceWP
  *
  * @author Dapo Obembe <https://www.dapoobembe.com>
  */

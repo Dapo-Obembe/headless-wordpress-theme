@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$user = $args['user'];
+$user = $args['user']; // Declared in the `veloce_fragment` call that includes this template.
 
 ?>
 

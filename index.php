@@ -5,7 +5,7 @@
  *
  * @link https://codex.wordpress.org/Template_Hierarchy
  *
- * @package TailPress
+ * @package VeloceWP
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

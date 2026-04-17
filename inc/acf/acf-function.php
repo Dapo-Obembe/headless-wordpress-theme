@@ -5,7 +5,7 @@
  * Sets up the Advanced Custom Fields (ACF) plugin related functions.
  * This includes setting up options pages, defining custom fields and related features.
  *
- * @package TailPress
+ * @package VeloceWP
  *
  * @author Dapo Obembe <https://www.dapoobembe.com>
  */
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Blocks registration.
  */
-function tailpress_block_registration() {
+function velocewp_block_registration() {
 	$blocks_dir    = get_stylesheet_directory() . '/acf-blocks/';
 	$block_folders = glob( $blocks_dir . '*', GLOB_ONLYDIR );
 
@@ -28,7 +28,7 @@ function tailpress_block_registration() {
 		}
 	}
 }
-add_action( 'acf/init', 'tailpress_block_registration' );
+add_action( 'acf/init', 'velocewp_block_registration' );
 
 /**
  * Register the Blocks Style and Script
@@ -57,7 +57,7 @@ function register_script_for_block() {
 				$uri  = get_stylesheet_directory_uri() . '/dist/' . $css_file;
 
 				wp_register_style(
-					'tailpress-tailwind-style',
+					'velocewp-tailwind-style',
 					$uri,
 					array(),
 					filemtime( $path ),

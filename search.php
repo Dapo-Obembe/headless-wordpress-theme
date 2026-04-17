@@ -2,7 +2,7 @@
 /**
  * The template for displaying Search Results pages.
  *
- * @package TailPress
+ * @package VeloceWP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

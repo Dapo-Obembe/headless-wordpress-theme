@@ -1,12 +1,14 @@
 <?php
 /**
  * Register project CPT.
- * 
- * @package TailPress
+ *
+ * @package VeloceWP
  * @since 1.0.0
  */
 
-if(!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * This function registers the Custom Project Post type.
@@ -20,7 +22,10 @@ function projects_post_types() {
 			'show_in_rest' => true,
 			'menu_icon'    => 'dashicons-businessman',
 			'has_archive'  => true,
-			'rewrite'      => array( 'slug' => 'project', 'with_front' => false ),
+			'rewrite'      => array(
+				'slug'       => 'project',
+				'with_front' => false,
+			),
 			'has_category' => true,
 			'taxonomies'   => array( 'post_tag' ),
 			'labels'       => array(

@@ -2,7 +2,7 @@
 /**
  * These files save the SCF/ACF data from the backend inside the acf-json/
  *
- * @package TailPress
+ * @package VeloceWP
  *
  * @author Dapo Obembe <https://www.dapoobembe.com>
  */

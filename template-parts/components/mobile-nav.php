@@ -4,9 +4,9 @@
  *
  * This template is used for displaying the mobile navigation.
  *
- * This file is part of the TailPress theme and is included in the header.php file. It uses Alpine.js for interactivity and Tailwind CSS for styling.
+ * This file is part of the velocewp theme and is included in the header.php file. It uses Alpine.js for interactivity and Tailwind CSS for styling.
  *
- * @package TailPress
+ * @package VeloceWP
  *
  * @author Dapo Obembe <https://www.dapoobembe.com>
  * @version 1.0.0
@@ -26,7 +26,7 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 		@click="$store.mobileMenu.toggle()"
 		:aria-expanded="$store.mobileMenu.open"
 		:class="$store.mobileMenu.open ? 'menu-toggle--open' : ''"
-		aria-label="<?php esc_attr_e( 'Menu', 'tailpress' ); ?>"
+		aria-label="<?php esc_attr_e( 'Menu', 'velocewp' ); ?>"
 	>
 		<?php
 		echo the_svg(

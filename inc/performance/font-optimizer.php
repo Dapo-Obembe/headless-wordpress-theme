@@ -2,7 +2,7 @@
 /**
  * Font Optimizer — Automatically cache & preload Google Fonts locally
  *
- * @package TailPress
+ * @package VeloceWP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

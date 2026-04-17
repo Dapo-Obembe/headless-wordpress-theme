@@ -2,7 +2,7 @@
 /**
  * ACF Performance Fxns.
  *
- * @package TailPress
+ * @package VeloceWP
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
