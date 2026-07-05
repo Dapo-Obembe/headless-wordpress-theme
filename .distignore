@@ -1,0 +1,10 @@
+/.git
+/.github
+/node_modules
+package.json
+package-lock.json
+.gitignore
+.distignore
+vite.config.js
+package.js
+*.log

@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'THEME_VERSION', wp_get_theme()->get( 'Version' ) );
 
 // Define the Vite Dev Server URL.
-define( 'VITE_DEV_SERVER_URL', 'http://localhost:5173' );
+define( 'VITE_DEV_SERVER_URL', 'http://localhost:5176' );
 
 /**
  * Check if Vite dev server is running.
@@ -147,7 +147,7 @@ function velocewp_enqueue_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'velocewp_enqueue_assets' );
-add_action( 'enqueue_block_editor_assets', 'velocewp_enqueue_assets' );
+// add_action( 'enqueue_block_editor_assets', 'velocewp_enqueue_assets' );
 
 /**
  * Adds type="module" to the scripts.
@@ -172,3 +172,16 @@ function velocewp_add_type_module( $tag, $handle ) {
 	return $tag;
 }
 add_filter( 'script_loader_tag', 'velocewp_add_type_module', 10, 2 );
+
+
+/**
+ * Enqueue Turnstile script.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( is_singular() && comments_open() ) {
+			wp_enqueue_script( 'cf-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', array(), null, true );
+		}
+	}
+);

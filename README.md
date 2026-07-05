@@ -74,6 +74,8 @@ This WHAT stack WordPress boilerplate is for WordPress developers (users of Word
 
 6. Activate the theme in the WordPress admin panel.
 
+7. Go into the SCF/ACF and sync the fields to start with.
+
 ## WPCS and PHPCS Setup
 
 If you want your code (for theme) to follow the WPCS (WordPress Coding standards):
@@ -150,21 +152,23 @@ your-theme-name/
 ├── inc/                    # PHP includes
 │   ├── partials/           # Reusable functions for items like img, etc
 │   ├── custom-functions/   # Custom functions that act independently of the theme templates
-│   ├── google-recaptcha/   # Google recaptcha setup
+│   ├── turnstile/          # For CLoudflare recaptcha setup..for comment form
 │   ├── htmx-routes/        # HTMX REST API Endpoints
-│   ├── head-and-footer-codes/ # Adds codes/tags to the theme head
 │   ├── post-types/         # Register all your post types
+│   ├── seo/                # For Schema, llms.txt and meta tags
 │   ├── shortcodes/         # Shortcodes used in the theme
 │   ├── filters/            # All filtering actions
 │   ├── setup/              # Theme setup files
 │   └── template-tags/      # Template tags
-├── assets/                    # Source files
+│   └── theme-updater-checker/      # For theme update. Leave as is.
+├── assets/                 # Source files
 │   ├── css/                # CSS source files
 │   ├── js/                 # JavaScript source files
 │   └── icons/              # SVG icons
 │   └── fonts/              # Fonts
 │   └── swiperjs/           # SwiperJs files
 │   └── sprite.svg          # Sprite for your svg icons
+├── templates/              # For page templates e.g home, about, contact, etc
 ├── template-parts/         # Template partials for modularization
 │   ├── components/         # Component template parts.
 │   ├── htmx/               # HTMX parts. Good for swapping
@@ -184,6 +188,7 @@ your-theme-name/
 ├── tailwind.config.js      # TailwindCSS configuration
 ├── vite.config.js          # Vite configuration
 ├── package.json            # NPM dependencies and scripts
+├── package.js              # Helps you set up the files and folders that the theme needs
 └── README.md               # This file
 ```
 

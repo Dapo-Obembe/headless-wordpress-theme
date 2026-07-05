@@ -8,7 +8,7 @@ export default defineConfig({
 
   server: {
     host: "localhost",
-    port: 5173, // Change to another port if you like.
+    port: 5176, // Change to another port if you like.
     strictPort: true,
     cors: true,
   },

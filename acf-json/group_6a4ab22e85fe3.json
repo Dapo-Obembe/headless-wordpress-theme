@@ -1,0 +1,63 @@
+{
+    "key": "group_6a4ab22e85fe3",
+    "title": "Footer Options",
+    "fields": [
+        {
+            "key": "field_6a4ab22f45311",
+            "label": "Footer Options Message",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "This is for footer-specific fields.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_649d6eb9f38e7",
+            "label": "Copyright Text",
+            "name": "site_copyright",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Use [copyright_year starting_year=\"2015\"] to show current year or a range (e.g., \"2015 - 2023\"). \"starting_year\" is the start of the range, \"separator\" (default \" - \") is the delimiter.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "©[copyright_year starting_year=\"2015\" separator=\" - \"] The Site Name. All rights reserved.",
+            "maxlength": "",
+            "rows": "",
+            "placeholder": "",
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acf-options-footer"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1783280220
+}

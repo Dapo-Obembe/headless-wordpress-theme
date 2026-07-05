@@ -20,8 +20,8 @@ add_action(
 		// Specify the critical fonts you want to preload.
 		// I recommend you convert your font to .woff2 format.
 		$fonts_to_preload = array(
-			'Anton-Regular.woff2',
-			'Roboto-VariableFont_wdth,wght.woff2',
+			'/anton/Anton-Regular.woff2',
+			'/roboto/Roboto-VariableFont_wdth,wght.woff2',
 		);
 
 		foreach ( $fonts_to_preload as $font_file ) {

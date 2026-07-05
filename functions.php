@@ -22,7 +22,7 @@ function include_inc_files() {
 
 		'./inc/acf/', // ACF/SCF Functions.
 		'./inc/custom-functions/', // Custom functions that act independently of the theme templates.
-		'./inc/google-recaptcha/', // Google recaptcha setup. Remove if you don't want recaptcha.
+		'./inc/turnstile/', // Cloudflare Turnstile. Remove if you don't want recaptcha.
 		'./inc/htmx-routes/', // HTMX routes. Remove if you don't want to use HTMX.
 		'./inc/partials/', // Custom functions re-usable UI elements used across the theme.
 		'./inc/performance/', // Performance functions and hooks.
@@ -47,7 +47,7 @@ function include_inc_files() {
 	}
 }
 
-add_action( 'after_setup_theme', 'include_inc_files' );
+include_inc_files();
 
 /**
  * NOTE: Developer, do not add any custom functions in this file.

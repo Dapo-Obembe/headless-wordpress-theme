@@ -12,11 +12,57 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Dequeue unneeded styles (safe for FSE)
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		// Bail early if this is an editor/backend/REST/AJAX request.
+		// This protects Gutenberg from having its core scripts stripped.
+		if ( is_admin() || wp_is_json_request() || isset( $_GET['context'] ) && $_GET['context'] === 'edit' ) {
+			return;
+		}
+
+		wp_dequeue_style( 'global-styles' );
+		wp_dequeue_style( 'classic-theme-styles' );
+
+		if ( ! is_singular( 'post' ) ) {
+			wp_dequeue_script( 'wp-preferences' );
+			wp_dequeue_script( 'wp-private-apis' );
+			wp_dequeue_style( 'wp-block-library' );
+			wp_dequeue_style( 'wp-block-library-theme' );
+			wp_dequeue_style( 'wp-block-library-css' );
+		}
+
+		// 2. Safe frontend removal of preferences and api-fetch
+		wp_deregister_script( 'wp-preferences' );
+		wp_deregister_script( 'wp-api-fetch' );
+		wp_inline_script_hide_declaration( 'wp-api-fetch' );
+
+		if ( ! is_page( 'contact' ) ) {
+			add_filter( 'wpcf7_load_css', '__return_false' );
+			wp_dequeue_style( 'contact-form-7' );
+			wp_dequeue_script( 'contact-form-7' );
+		}
+	},
+	20
+);
+
+
+/**
+ * Helper to prevent inline script execution for API fetch
+ */
+function wp_inline_script_hide_declaration( $handle ) {
+	wp_add_inline_script( $handle, 'window.wp = window.wp || {}; wp.apiFetch = () => new Promise(()=>{});', 'before' );
+}
+
 
 /**
  * Disable Gutenberg for all post types EXCEPT 'post'.
  *
- * NOTE: Remove this if you want to use gutenberg for other post types or custom post types. You can also selectively enable it for specific post types by modifying the condition.
+ * NOTE: Remove this if you want to use gutenberg for other post types or custom post types.
+ * You can also selectively enable it for specific post types by modifying the condition.
  */
 add_filter(
 	'use_block_editor_for_post_type',
@@ -73,58 +119,6 @@ function veloce_page_has_blocks(): bool {
 	return is_active_widget( false, false, 'block', true );
 }
 
-
-// Disable CF7 default loading. We will conditionally load it later if we detect the shortcode or block.
-add_filter( 'wpcf7_load_js', '__return_false' );
-add_filter( 'wpcf7_load_css', '__return_false' );
-
-/**
- * Selectively load CF7 and Fluent Forms based on presence.
- */
-add_action(
-	'wp_enqueue_scripts',
-	function () {
-		if ( is_admin() ) {
-			return;
-		}
-
-		$post = get_post();
-		if ( ! $post ) {
-			return;
-		}
-
-		// Check for Contact Form 7.
-		$has_cf7 = has_shortcode( $post->post_content, 'contact-form-7' ) ||
-				has_block( 'contact-form-7/contact-form-selector', $post ) ||
-				veloce_acf_contains( $post->ID, 'contact-form-7' );
-
-		if ( $has_cf7 ) {
-			wpcf7_enqueue_scripts();
-			wpcf7_enqueue_styles();
-		}
-	},
-	99
-);
-
-// Fluent Forms conditional loading.
-add_filter(
-	'fluentform/assets_loading',
-	function ( bool $should_load ) {
-		if ( is_admin() ) {
-			return $should_load;
-		}
-
-		$post = get_post();
-		if ( ! $post ) {
-			return false;
-		}
-
-		return has_shortcode( $post->post_content, 'fluentform' ) ||
-			has_block( 'fluentform/form', $post ) ||
-			veloce_acf_contains( $post->ID, 'fluentform' );
-	}
-);
-
 /**
  * Utility: Search ACF fields for specific keywords.
  */
@@ -142,42 +136,60 @@ function veloce_acf_contains( int $post_id, string $keyword ): bool {
 
 
 /**
- * Smart Lazy Load — Skip first 3 images to protect LCP.
+ * Conditionally load Turnstile only where needed
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		$turnstile_handles = array( 'wpcf7-cloudflare-turnstile', 'cf-turnstile', 'simple-cloudflare-turnstile' );
+
+		// Check if it is NOT a single blog post AND DOES NOT have a form
+		if ( ! is_singular( 'post' ) && ! is_page( 'contact' ) ) {
+			foreach ( $turnstile_handles as $handle ) {
+				wp_dequeue_script( $handle );
+				wp_deregister_script( $handle );
+			}
+		}
+	},
+	999
+);
+
+/**
+ * Force async & defer on Turnstile with maximum priority, catching all handles.
  */
 add_filter(
-	'the_content',
-	function ( $content ) {
-		if ( is_admin() || defined( 'AMP_QUERY_VAR' ) ) {
-			return $content;
+	'script_loader_tag',
+	function ( $tag, $handle, $src ) {
+		// Target the Turnstile URL directly, ignoring what handle it was enqueued under
+		if ( str_contains( $src, 'challenges.cloudflare.com/turnstile' ) ) {
+			// Strip existing attributes to prevent duplicates if a plugin added them
+			$tag = str_replace( array( ' async', ' defer' ), '', $tag );
+
+			// Inject both async and defer for optimal non-blocking load
+			return str_replace( '<script ', '<script async defer ', $tag );
 		}
-
-		$dom = new DOMDocument();
-		libxml_use_internal_errors( true );
-		// Use UTF-8 encoding to prevent character mangling.
-		$dom->loadHTML( '<?xml encoding="utf-8" ?>' . $content );
-		libxml_clear_errors();
-
-		$imgs  = $dom->getElementsByTagName( 'img' );
-		$count = 0;
-
-		foreach ( $imgs as $img ) {
-			$count++;
-			if ( $img->getAttribute( 'loading' ) ) {
-				continue;
-			}
-
-			if ( $count > 3 ) {
-				$img->setAttribute( 'loading', 'lazy' );
-				$img->setAttribute( 'decoding', 'async' );
-			} else {
-				$img->setAttribute( 'fetchpriority', 'high' );
-			}
-		}
-
-		$html = $dom->saveHTML();
-		return preg_replace( '/^.*?<body>(.*)<\/body>.*$/is', '$1', $html );
-	}
+		return $tag;
+	},
+	9999,
+	3
 );
+
+
+/**
+ * Forces the loading of images to eager anywhere you specify it.
+ */
+add_filter(
+	'wp_get_attachment_image_attributes',
+	function ( $attr, $attachment, $size ) {
+		if ( isset( $attr['fetchpriority'] ) && $attr['fetchpriority'] === 'high' ) {
+			$attr['loading'] = 'eager';
+		}
+		return $attr;
+	},
+	99,
+	3
+);
+
 
 /**
  * Preload Hero Image (Post Thumbnail) for better LCP.
