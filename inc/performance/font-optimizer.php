@@ -10,6 +10,36 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Inline the font files directly to the head.
+ */
+add_action(
+	'wp_head',
+	function () {
+		$theme_dir = get_template_directory_uri();
+		?>
+	<style>
+		
+		@font-face {
+			font-family: "Anton";
+			font-style: normal;
+			font-weight: 400;
+			font-display: swap;
+			src: url("<?php echo $theme_dir; ?>/assets/fonts/anton/Anton-Regular.woff2") format("woff2");
+		}
+		@font-face {
+			font-family: "Roboto";
+			font-style: normal;
+			font-weight: 300 900;
+			font-display: swap;
+			src: url("<?php echo $theme_dir; ?>/assets/fonts/roboto/Roboto-VariableFont_wdth,wght.woff2") format("woff2");
+		}
+
+	</style>
+		<?php
+	}
+);
+
+/**
  * Preload main font automatically
  */
 add_action(
@@ -20,8 +50,8 @@ add_action(
 		// Specify the critical fonts you want to preload.
 		// I recommend you convert your font to .woff2 format.
 		$fonts_to_preload = array(
-			'/anton/Anton-Regular.woff2',
-			'/roboto/Roboto-VariableFont_wdth,wght.woff2',
+			'anton/Anton-Regular.woff2',
+			'roboto/Roboto-VariableFont_wdth,wght.woff2',
 		);
 
 		foreach ( $fonts_to_preload as $font_file ) {

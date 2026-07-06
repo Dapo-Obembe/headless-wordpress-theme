@@ -62,11 +62,6 @@ function is_vite_dev_server_running() {
  */
 function velocewp_enqueue_assets() {
 
-	if ( ! is_admin() ) {
-		// Enqueue Fonts only on the frontend.
-		wp_enqueue_style( 'anton-font', get_stylesheet_directory_uri() . '/assets/fonts/anton/anton.css', array(), THEME_VERSION );
-		wp_enqueue_style( 'roboto-font', get_stylesheet_directory_uri() . '/assets/fonts/roboto/roboto.css', array(), THEME_VERSION );
-	}
 	// Check if Vite Dev Server is Running.
 	$is_dev = is_vite_dev_server_running();
 

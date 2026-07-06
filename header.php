@@ -12,6 +12,9 @@
 // ACF DATA.
 $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 
+$custom_logo_id = get_theme_mod( 'custom_logo' );
+
+
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -109,8 +112,25 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 		<div class="container mx-auto flex justify-between items-center">
 			
 			<div class="site-logo">
-				<?php if ( has_custom_logo() ) : ?>
-					<?php the_custom_logo(); ?>
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+				<?php if ( $custom_logo_id ) : ?>
+					<?php
+					// Adjust the array parameters as determined by the logo.
+					echo wp_get_attachment_image(
+						$custom_logo_id,
+						'full',
+						false,
+						array(
+							'class'         => 'w-[40px] lg:w-[60px] h-auto object-contain',
+							'loading'       => 'eager',
+							'fetchpriority' => 'high',
+							'decoding'      => 'async',
+							'alt'           => 'VeloceWP logo',
+							'sizes'         => '(max-width: 1024px) 40px, 60px',
+						)
+					);
+					?>
+				</a>
 				<?php else : ?>
 					<h1 class="text-2xl font-bold">
 						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>

@@ -1,8 +1,0 @@
-@font-face {
-  font-family: "Anton";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: local("Anton"), local("Anton-Regular"),
-    url("Anton-Regular.woff2") format("woff2");
-}

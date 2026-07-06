@@ -5,7 +5,12 @@
   @version 1.0.0
   @since 1.0.0
 
-  ADVICE: Use HTMX for partial page updates and Alpine.js for interactivity.
+  ADVICE: Use HTMX for partial page updates, AJAX calls and Alpine.js for interactivity.
+          If you only need HTMX for some certain pages, you will need to import on those pages
+          for performance enhancement. 
+
+          You can ask me how or use AI.
+
   Happy coding!
 
 */
@@ -16,8 +21,9 @@ import Alpine from "alpinejs";
 // Import Stores & Components
 import { registerMobileMenuStore } from "./stores/mobileMenuStore.js";
 import { registerThemeStore } from "./stores/themeStore.js";
-import { initBlocks } from "./components/initblocks.js";
+// import { initBlocks } from "./components/initblocks.js";
 import { initAnimations } from "./components/animation.js";
+import { initToc } from "./components/toc-script.js";
 
 // Global Exposure
 window.htmx = htmx;
@@ -31,8 +37,9 @@ registerThemeStore(Alpine);
 // Initialize
 document.addEventListener("DOMContentLoaded", () => {
   // non-alpine fxns first.
-  initBlocks();
+  // initBlocks();
   initAnimations();
+  initToc();
 
   // Start Alpine LAST
   Alpine.start();
