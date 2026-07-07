@@ -70,28 +70,17 @@ function custom_seo_inject_homepage_schema() {
 		),
 		'areaServed'  => array(
 			array(
+				'@type'            => 'State',
+				'name'             => 'Ekiti',
+				'containedInPlace' => array(
+					'@type' => 'Country',
+					'name'  => 'Nigeria',
+				),
+			),
+
+			array(
 				'@type' => 'Country',
 				'name'  => 'Nigeria',
-			),
-			array(
-				'@type' => 'Country',
-				'name'  => 'United Kingdom',
-			),
-			array(
-				'@type' => 'Country',
-				'name'  => 'United State of America',
-			),
-			array(
-				'@type' => 'Country',
-				'name'  => 'Canada',
-			),
-			array(
-				'@type' => 'Country',
-				'name'  => 'United Arab Emirate',
-			),
-			array(
-				'@type' => 'Country',
-				'name'  => 'Germany',
 			),
 		),
 		'sameAs'      => array_values(

@@ -1,0 +1,64 @@
+@layer components {
+  /* Cookie Consent Banner Engine Styles */
+  .consent-wrapper {
+    position: fixed;
+    bottom: 2rem;
+    left: 0;
+    right: 0;
+    z-index: 999999;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .consent-wrapper.active {
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .consent-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    width: 100%;
+    position: relative;
+  }
+  .consent-card {
+    @apply rounded-lg py-5 px-4 shadow-2xl border border-primary/20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    position: relative;
+  }
+  .consent-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 0;
+    transition: background 0.2s;
+  }
+
+  .consent-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-white);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .consent-revocation-trigger {
+    @apply fixed bottom-6 left-4 z-9999999 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer shadow-2xl bg-white text-secondary hover:bg-secondary hover:scale-105 hover:text-primary transition-all duration-300 ease-in-out;
+  }
+}
