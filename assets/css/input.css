@@ -33,6 +33,10 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--color-bodyBg);
   font-family: var(--font-body);

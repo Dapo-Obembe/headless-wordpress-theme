@@ -21,7 +21,14 @@ get_header();
 
 		<h1>FRONT PAGE</h1>
 
-		<!-- Example of using the UI helper to render a button with HTMX attributes. -->
+		<!--
+			Note: this hits WP core's own /wp/v2/posts route, which
+			returns JSON, not HTML. HTMX will swap the raw JSON string
+			in as text. Fine for demonstrating "HTMX can call any REST
+			endpoint," but if you want a real formatted fragment here,
+			build a controller (see class-htmx-example-read.php) that
+			renders HTML instead of pointing at a core WP JSON route.
+		-->
 		<?php
 			veloce_ui(
 				'ui/button',
@@ -32,7 +39,7 @@ get_header();
 								hx-target="#htmx-test" 
 								hx-swap="innerHTML" 
 								hx-trigger="click once"
-								hx-on::after-request="this.setAttribute(\'disabled\', \'true\'); this.innerText=\'Loaded\';"',
+								hx-on::after-request="if (event.detail.successful) { this.setAttribute(\'disabled\', \'true\'); this.innerText=\'Loaded\'; } else { this.innerText=\'Failed — try again\'; }"',
 				)
 			);
 			?>
@@ -57,11 +64,13 @@ get_header();
 		<p>Click below to load user data...</p>
 	</div>
 
-	<button 
-		hx-get="<?php echo esc_url( rest_url( 'veloce/v1/load-user?id=1' ) ); ?>" 
+	<button
+		hx-get="<?php echo esc_url( rest_url( 'veloce/v1/load-user?id=1' ) ); ?>"
 		hx-target="#user-display"
-		hx-on::after-request="this.setAttribute('disabled', 'true'); this.innerText='Loaded Admin Profile!';"
+		hx-trigger="click once"
+		hx-on::after-request="if (event.detail.successful) { this.setAttribute('disabled', 'true'); this.innerText='Loaded Admin Profile!'; } else { this.innerText='Failed — try again'; }"
 		hx-swap="innerHTML transition:true"
+		preload
 		class="mt-4 bg-black text-white px-6 py-2 rounded">
 		Load Admin Profile
 	</button>

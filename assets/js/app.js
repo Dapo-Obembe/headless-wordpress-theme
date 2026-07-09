@@ -16,7 +16,9 @@
 */
 
 import htmx from "htmx.org";
+import "htmx-ext-preload";
 import Alpine from "alpinejs";
+import "./components/veloce-nonce-refresh.js";
 
 // Import Stores & Components
 import { registerMobileMenuStore } from "./stores/mobileMenuStore.js";
@@ -53,5 +55,22 @@ htmx.config.globalViewTransitions = false;
 document.addEventListener("htmx:afterOnLoad", () => {
   requestAnimationFrame(() => {
     initAnimations();
+    if (document.body.classList.contains("single-post")) {
+      initToc();
+    }
   });
+});
+
+htmx.config.responseHandling = [
+  { code: "204", swap: false },
+  { code: "409", swap: false, error: true }, // let veloce-nonce-refresh.js handle this
+  { code: "[23]..", swap: true },
+  { code: "[45]..", swap: true, error: false },
+  { code: "...", swap: true },
+];
+
+// Ensure there is redirection to 404 page.
+document.addEventListener("htmx:responseError", (evt) => {
+  if (evt.detail.xhr && evt.detail.xhr.status === 409) return;
+  document.dispatchEvent(new Event("htmx:afterSettle"));
 });

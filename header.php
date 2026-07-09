@@ -53,10 +53,13 @@ $custom_logo_id = get_theme_mod( 'custom_logo' );
 
 <body <?php body_class(); ?>
 	hx-boost="true"
-	hx-config='{"defaultSettleDelay":400}'
+	hx-ext="head-support, preload"
+	hx-config='{"defaultSettleDelay":100}'
 	x-data="{ loading: false }" 
-	@htmx:before-request="loading=true"
-	@htmx:after-on-load="setTimeout(() => loading = false, 400)"
+	@htmx:before-request="if (!$event.detail.pathInfo.requestPath.includes('/contact')) { loading = true }"
+	@htmx:after-settle="loading = false"
+
+	hx-headers='<?php echo esc_attr( wp_json_encode( array( 'X-WP-Nonce' => wp_create_nonce( 'wp_rest' ) ) ) ); ?>'
 	>
 	<?php wp_body_open(); ?>
 
@@ -102,7 +105,7 @@ $custom_logo_id = get_theme_mod( 'custom_logo' );
 
 		
 	</div> 
-	-- >
+	-->
 
 
 	
@@ -138,7 +141,14 @@ $custom_logo_id = get_theme_mod( 'custom_logo' );
 				<?php endif; ?>
 			</div>
 
-			<nav class="header-navigation hidden lg:flex flex-nowrap gap-8 items-center" role="navigation">
+			<!--
+				preload on the nav <nav> wraps its links: every top-level
+				menu item preloads on mousedown. Small, high-value set of
+				links — safe default. Do NOT add preload to a wrapper
+				around a large archive/grid of cards; that fires one
+				preload request per card and can hammer the endpoint.
+			-->
+			<nav class="header-navigation hidden lg:flex flex-nowrap gap-8 items-center" role="navigation" preload>
 				<?php
 				wp_nav_menu(
 					array(

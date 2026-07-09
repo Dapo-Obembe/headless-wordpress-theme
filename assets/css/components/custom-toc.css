@@ -1,16 +1,11 @@
-body.single-post {
+.single-post {
+  h2,
+  h3,
+  h4 {
+    scroll-margin-top: 100px;
+  }
+
   .native-toc {
-    h2,
-    h3,
-    h4 {
-      scroll-margin-top: 100px;
-    }
-
-    /* Offset headings so they aren't hidden behind a sticky header (adjust px as needed) */
-    h2 {
-      scroll-margin-top: 100px;
-    }
-
     /* The ToC Container */
     .native-toc {
       background-color: #f9fafb;

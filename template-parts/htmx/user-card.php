@@ -2,7 +2,18 @@
 /**
  * The template part for displaying a user card in HTMX requests.
  *
- * This file is intended to be included via the `veloce_fragment` helper function, which allows it to be rendered as part of an HTMX response. It expects a `$user` object to be passed in the `$args` array, which contains the user data to display. The card includes the user's avatar, display name, email, and a button to view their profile. This template can be used in various contexts where you want to dynamically load and display user information without a full page reload.
+ * This file is intended to be included via the `veloce_fragment` helper
+ * function. It expects a `$user` ARRAY (not a WP_User object) in the
+ * `$args` array, built and hand-picked by the controller that calls it
+ * — see inc/htmx-routes/class-htmx-load-user.php.
+ *
+ * Deliberately array, not object: the controller that renders this
+ * fragment is public (no login required), so it only ever passes the
+ * exact fields safe to show an anonymous visitor. Passing the raw
+ * WP_User object here would risk a future edit accidentally printing
+ * user_email or other sensitive meta. If you add a field to this
+ * template, add it to the controller's $data array first — don't
+ * reach for $user->whatever and assume it exists.
  *
  * @package VeloceWP
  * @author Dapo Obembe <https://www.dapoobembe.com>
@@ -17,12 +28,14 @@ $user = $args['user']; // Declared in the `veloce_fragment` call that includes t
 ?>
 
 <div class="p-6 border rounded-lg shadow-sm flex items-center gap-4 bg-white">
-	<img src="<?php echo esc_url( get_avatar_url( $user->ID ) ); ?>" class="w-12 h-12 rounded-full">
+	<img src="<?php echo esc_url( $user['avatar'] ); ?>" class="w-12 h-12 rounded-full">
 	<div>
-		<h3 class="text-lg font-bold"><?php echo esc_html( $user->display_name ); ?></h3>
-		<p class="text-slate-500 text-sm"><?php echo esc_html( $user->user_email ); ?></p>
+		<h3 class="text-lg font-bold"><?php echo esc_html( $user['display_name'] ); ?></h3>
+		<?php if ( ! empty( $user['bio'] ) ) : ?>
+			<p class="text-slate-500 text-sm"><?php echo wp_kses_post( $user['bio'] ); ?></p>
+		<?php endif; ?>
 	</div>
-	
+
 	<?php
 	// NESTING: Use the UI helper INSIDE the HTMX fragment!.
 	// This allows you to include static UI components (like buttons) within your dynamic HTMX responses, keeping your code organized and reusable.
