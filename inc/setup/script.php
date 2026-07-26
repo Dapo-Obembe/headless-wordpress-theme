@@ -96,6 +96,28 @@ function velocewp_enqueue_assets() {
 				true
 			);
 
+			// Vite serves files from the public/ folder directly at the root URL
+			wp_enqueue_script(
+				'htmx',
+				VITE_DEV_SERVER_URL . '/htmx.min.js',
+				array(),
+				null,
+				array(
+					'in_footer' => false,
+					'strategy'  => 'defer',
+				)
+			);
+			wp_enqueue_script(
+				'htmx-preload',
+				VITE_DEV_SERVER_URL . '/htmx-ext-preload.js',
+				array(),
+				null,
+				array(
+					'in_footer' => false,
+					'strategy'  => 'defer',
+				)
+			);
+
 		}
 	} else {
 		// Production Mode.
@@ -122,6 +144,28 @@ function velocewp_enqueue_assets() {
 				THEME_VERSION
 			);
 		}
+
+		// HMTX -> Vite copied from public/ directly into the dist/ folder
+		wp_enqueue_script(
+			'htmx',
+			get_stylesheet_directory_uri() . '/dist/htmx.min.js',
+			array(),
+			'2.0.10', // HTMX version, or use THEME_VERSION
+			array(
+				'in_footer' => false,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_enqueue_script(
+			'htmx-preload',
+			get_stylesheet_directory_uri() . '/dist/htmx-ext-preload.js',
+			array(),
+			'2.1.2', // HTMX version, or use THEME_VERSION
+			array(
+				'in_footer' => false,
+				'strategy'  => 'defer',
+			)
+		);
 
 		// Enqueue JS.
 		if ( isset( $manifest['assets/js/app.js']['file'] ) ) {

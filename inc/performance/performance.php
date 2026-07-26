@@ -40,6 +40,8 @@ add_action(
 		wp_deregister_script( 'wp-api-fetch' );
 		wp_inline_script_hide_declaration( 'wp-api-fetch' );
 
+		// Dequeue CF7 on pages it is used.
+		// The form is styled manually.
 		if ( ! is_page( 'contact' ) ) {
 			add_filter( 'wpcf7_load_css', '__return_false' );
 			wp_dequeue_style( 'contact-form-7' );
@@ -56,6 +58,21 @@ add_action(
 function wp_inline_script_hide_declaration( $handle ) {
 	wp_add_inline_script( $handle, 'window.wp = window.wp || {}; wp.apiFetch = () => new Promise(()=>{});', 'before' );
 }
+
+/**
+ * Forces the loading to eager anywhere I specify it.
+ */
+add_filter(
+	'wp_get_attachment_image_attributes',
+	function ( $attr, $attachment, $size ) {
+		if ( isset( $attr['fetchpriority'] ) && $attr['fetchpriority'] === 'high' ) {
+			$attr['loading'] = 'eager';
+		}
+		return $attr;
+	},
+	99,
+	3
+);
 
 
 /**

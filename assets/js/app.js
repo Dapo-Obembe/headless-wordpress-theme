@@ -15,8 +15,6 @@
 
 */
 
-import htmx from "htmx.org";
-import "htmx-ext-preload";
 import Alpine from "alpinejs";
 import "./components/veloce-nonce-refresh.js";
 
@@ -28,7 +26,6 @@ import { initAnimations } from "./components/animation.js";
 import { initToc } from "./components/toc-script.js";
 
 // Global Exposure
-window.htmx = htmx;
 window.Alpine = Alpine;
 
 // Register Alpine Stores:
@@ -48,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // Enable View Transitions for HTMX content swaps  globally.
-htmx.config.globalViewTransitions = false;
+window.htmx.config.globalViewTransitions = false;
 
 // Re-run animations after HTMX content load. BECAUSE HTMX Boost is used.
 // If you choose not to use HTMX boost, you can remove this listener and the related HTMX attributes in header.php.
@@ -61,7 +58,7 @@ document.addEventListener("htmx:afterOnLoad", () => {
   });
 });
 
-htmx.config.responseHandling = [
+window.htmx.config.responseHandling = [
   { code: "204", swap: false },
   { code: "409", swap: false, error: true }, // let veloce-nonce-refresh.js handle this
   { code: "[23]..", swap: true },

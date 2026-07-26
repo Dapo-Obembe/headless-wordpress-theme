@@ -91,3 +91,7 @@ h6 {
 .container {
   @apply w-full max-w-7xl mx-auto;
 }
+
+[x-cloak] {
+  display: none !important;
+}

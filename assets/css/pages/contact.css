@@ -1,0 +1,74 @@
+.contactform-wrapper {
+  .wpcf7 p {
+    @apply mb-4 font-medium text-base;
+
+    select {
+      @apply w-full mt-2 py-2 px-4 rounded border border-primary/80 focus:border-primary;
+
+      option {
+        @apply bg-gray-600 text-white text-sm;
+      }
+    }
+  }
+
+  .wpcf7 input:not([type="submit"]),
+  .wpcf7 textarea {
+    @apply w-full bg-transparent !pl-4 px-4 py-2 mt-2 rounded border border-primary/80 focus:border-primary/10 focus:bg-transparent outline-none transition-colors;
+
+    &::placeholder {
+      @apply text-gray-400 text-sm!;
+    }
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 30px var(--color-gray-500) inset !important;
+      -webkit-text-fill-color: white !important;
+      font-size: 14px !important;
+      font-weight: 400;
+    }
+  }
+  .wpcf7 textarea {
+    @apply h-20 resize-y;
+  }
+
+  .wpcf7-submit {
+    @apply bg-primary text-white text-lg uppercase px-8 py-3 rounded hover:bg-primary/80 hover:text-white transition-colors cursor-pointer relative;
+  }
+  .wpcf7-form .wpcf7-not-valid-tip {
+    @apply text-red-600 text-sm mt-1;
+  }
+  .wpcf7-form.invalid .wpcf7-response-output {
+    @apply mt-4 p-4 rounded-md border border-red-600 bg-red-200 text-red-600 text-sm mt-1;
+  }
+
+  .wpcf7-form .wpcf7-response-output.wpcf7-validation-errors {
+    @apply bg-yellow-100 text-yellow-800 border-yellow-300;
+  }
+
+  .wpcf7-form .wpcf7-response-output.wpcf7-spam-blocked,
+  .wpcf7-form .wpcf7-response-output.wpcf7-mail-sent-ng,
+  .wpcf7-form .wpcf7-response-output.wpcf7-acceptance-missing {
+    @apply bg-red-100 text-red-800 border-red-300;
+  }
+
+  .wpcf7 {
+    .screen-reader-response {
+      @apply hidden!;
+    }
+  }
+
+  /* your main stylesheet, wherever your @apply rules live */
+  .wpcf7-spinner {
+    @apply hidden w-5 h-5 ml-3 align-middle border-2 border-gray-300 border-t-primary rounded-full;
+  }
+
+  .wpcf7-form.submitting .wpcf7-spinner {
+    @apply inline-block animate-spin;
+  }
+
+  .wpcf7-form.sent .wpcf7-response-output {
+    @apply bg-green-100 text-green-800 border-green-300 p-4 lg:p-6 text-center;
+  }
+}

@@ -52,12 +52,10 @@ $custom_logo_id = get_theme_mod( 'custom_logo' );
 </head>
 
 <body <?php body_class(); ?>
-	hx-boost="true"
-	hx-ext="head-support, preload"
-	hx-config='{"defaultSettleDelay":100}'
+	hx-ext="preload"
 	x-data="{ loading: false }" 
-	@htmx:before-request="if (!$event.detail.pathInfo.requestPath.includes('/contact')) { loading = true }"
-	@htmx:after-settle="loading = false"
+	@show-loader.window="loading = true"
+	@hide-loader.window="loading = false"
 
 	hx-headers='<?php echo esc_attr( wp_json_encode( array( 'X-WP-Nonce' => wp_create_nonce( 'wp_rest' ) ) ) ); ?>'
 	>
