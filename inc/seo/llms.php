@@ -26,11 +26,11 @@ function custom_seo_serve_llms_full_txt() {
 			$output  = '# Full Site Documentation: ' . esc_html( get_bloginfo( 'name' ) ) . "\n";
 			$output .= '> ' . esc_html( get_bloginfo( 'description' ) ) . "\n\n";
 
-			// Fetch all public post types (Posts, Pages, Custom Post Types)
+			// Fetch all public post types (Posts, Pages, Custom Post Types).
 			$post_types = get_post_types( array( 'public' => true ), 'names' );
 			unset( $post_types['attachment'] ); // Skip media files
 
-			// Set up the heavy query
+			// Set up the heavy query.
 			$args = array(
 				'post_type'      => array_values( $post_types ),
 				'post_status'    => 'publish',
@@ -49,14 +49,14 @@ function custom_seo_serve_llms_full_txt() {
 					$output .= '- **URL:** [' . get_permalink() . '](' . get_permalink() . ")\n";
 					$output .= '- **Type:** ' . get_post_type() . "\n\n";
 
-					// Get content, process blocks/shortcodes, and strip HTML for LLM readability
+					// Get content, process blocks/shortcodes, and strip HTML for LLM readability.
 					$content = get_the_content();
 					$content = apply_filters( 'the_content', $content );
 					$content = wp_strip_all_tags( $content );
 
-					// Add the cleaned content to the output
+					// Add the cleaned content to the output.
 					$output .= trim( $content ) . "\n\n";
-					$output .= "---\n\n"; // Visual separator for the LLM
+					$output .= "---\n\n"; // Visual separator for the LLM.
 				}
 				wp_reset_postdata();
 			} else {

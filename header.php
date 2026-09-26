@@ -9,11 +9,11 @@
  * @package VeloceWP
  */
 
-// ACF DATA.
-$contact_us_btn = get_field( 'contact_us_btn', 'option' );
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 $custom_logo_id = get_theme_mod( 'custom_logo' );
-
 
 ?>
 <!DOCTYPE html>
@@ -38,6 +38,8 @@ $custom_logo_id = get_theme_mod( 'custom_logo' );
 		
 		@keyframes backup-show { to { opacity: 1; visibility: visible; transform: translateY(0); } }
 		.no-fouc { animation: backup-show 0.3s forwards .8s;  }
+
+		@view-transition { navigation: auto; }
 	</style>
 
 	<script>
@@ -116,7 +118,7 @@ $custom_logo_id = get_theme_mod( 'custom_logo' );
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 				<?php if ( $custom_logo_id ) : ?>
 					<?php
-					// Adjust the array parameters as determined by the logo.
+					// TODO: Adjust the array params as determined by the logo.
 					echo wp_get_attachment_image(
 						$custom_logo_id,
 						'full',
@@ -167,5 +169,5 @@ $custom_logo_id = get_theme_mod( 'custom_logo' );
 		</div>
 	</header>
 	<main id="main" class="site-main mt-0 mb-0" role="main">
-		<div class="entry-content">
+		<div class="entry-content" style="view-transition-name: main-content;">
 			

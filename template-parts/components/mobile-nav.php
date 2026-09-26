@@ -17,12 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$contact_us_btn = get_field( 'contact_us_btn', 'option' );
 ?>
 
-<div x-data class="relative"> 
+<div x-data class="relative lg:hidden"> 
 	<button 
-		class="menu-toggle -mt-8 lg:hidden" 
+		class="menu-toggle -mt-8" 
 		@click="$store.mobileMenu.toggle()"
 		:aria-expanded="$store.mobileMenu.open"
 		:class="$store.mobileMenu.open ? 'menu-toggle--open' : ''"
@@ -35,6 +34,7 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 				'class'  => 'menu-toggle__icon menu-toggle__icon--open text-secondary',
 				'height' => 32,
 				'width'  => 32,
+				'title'  => 'Open menu',
 			)
 		);
 		echo the_svg(
@@ -43,6 +43,7 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 				'class'  => 'menu-toggle__icon menu-toggle__icon--close',
 				'height' => 32,
 				'width'  => 32,
+				'title'  => 'Close menu',
 			)
 		);
 		?>
@@ -77,12 +78,6 @@ $contact_us_btn = get_field( 'contact_us_btn', 'option' );
 		?>
 
 		<div class="header-cta flex flex-col gap-8 items-center justify-center">
-			<?php if ( $contact_us_btn ) : ?>
-				<a href="<?php echo esc_url( $contact_us_btn['url'] ); ?>" 
-					class="primary-button w-1/2 mx-auto flex justify-center">
-					<?php echo esc_html( $contact_us_btn['title'] ); ?>
-				</a>
-			<?php endif; ?>
 			<?php get_template_part( 'template-parts/components/social-icons' ); ?>
 		</div>
 	</nav>

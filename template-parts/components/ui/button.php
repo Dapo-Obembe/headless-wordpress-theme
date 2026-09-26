@@ -40,12 +40,12 @@ $icon        = $args['icon'] ?? null; // Name of the SVG file/icon.
 $icon_pos    = $args['icon_pos'] ?? 'left'; // left or right.
 
 
-// Define Style Map.
+// Define Style Map. Check css/components/buttons.css
 $styles = array(
-	'primary'   => 'bg-blue-600 text-white hover:bg-blue-700 border-transparent',
-	'secondary' => 'bg-slate-800 text-white hover:bg-slate-900 border-transparent',
-	'outline'   => 'bg-transparent text-blue-600 border-blue-600 hover:bg-blue-50',
-	'ghost'     => 'bg-transparent text-slate-600 hover:bg-slate-100 border-transparent',
+	'primary'   => 'primary-button',
+	'secondary' => 'secondary-button',
+	'outline'   => 'outline-button',
+	'ghost'     => 'ghost-button',
 );
 
 $base_styles = 'inline-flex items-center justify-center px-6 py-2 rounded-lg font-bold border-2 transition-all duration-200 gap-2 ' . $styles[ $button_type ];

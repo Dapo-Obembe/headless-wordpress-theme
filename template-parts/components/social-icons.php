@@ -6,6 +6,7 @@
  *
  * @package VeloceWP
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -31,6 +32,7 @@ $social_icons = get_field( 'site_social_icons', 'option' );
 						'aria_hidden' => false,
 						'height'      => 20,
 						'width'       => 20,
+						'title'       => 'Follow on ' . $item['network'],
 					)
 				);
 				?>

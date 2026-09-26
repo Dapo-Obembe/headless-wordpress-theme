@@ -2,6 +2,8 @@
 /**
  * Font Optimizer — Automatically cache & preload Google Fonts locally
  *
+ * NOTE: The font-face property depends on the kinds of font you use.
+ *
  * @package VeloceWP
  */
 

@@ -12,7 +12,8 @@
 ?>
 		</div> <!-- .entry-content -->
 	</main>
-	<footer class="text-secondary mt-0">
+
+	<footer class='text-secondary mt-0' style="view-transition-name: main-footer;">
 
 		<div class="w-full">
 			<div data-reveal="fadeInUp" class="footer-bottom min-h-[300px] container px-[1rem] lg:px-[2.5rem] pt-[35px] lg:pb-[1rem]">

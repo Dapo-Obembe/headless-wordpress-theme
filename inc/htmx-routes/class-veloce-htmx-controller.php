@@ -153,9 +153,7 @@ abstract class Veloce_HTMX_Controller {
 	 */
 	public function handle_request( WP_REST_Request $request ) {
 
-		// 1. Hypermedia-only guardrail. The real HTMX header is
-		// "HX-Request", not "X-HX-Request" — get_header() canonicalizes
-		// dashes to underscores internally so casing here doesn't matter.
+		// Hypermedia-only guardrail.
 		if ( $this->require_htmx && empty( $request->get_header( 'HX-Request' ) ) ) {
 			return new WP_Error(
 				'rest_forbidden',
@@ -165,8 +163,8 @@ abstract class Veloce_HTMX_Controller {
 		}
 
 		/*
-		 * 2. CSRF protection. Pair this with a global nonce emitted once
-		 * in your footer template, e.g.:
+		 * CSRF protection. Pair this with a global nonce emitted once
+		 * in footer template, e.g.:
 		 *
 		 *   <body hx-headers='{"X-WP-Nonce":"ECHO_WP_CREATE_NONCE_WP_REST_HERE"}'>
 		 *
@@ -196,7 +194,7 @@ abstract class Veloce_HTMX_Controller {
 			}
 		}
 
-		// 3. Rate limiting — cheap insurance against scraping/abuse on
+		// Rate limiting — cheap insurance against scraping/abuse on
 		// endpoints that hit the DB or external APIs.
 		if ( $this->rate_limit > 0 ) {
 			$rate_check = $this->check_rate_limit();
@@ -207,7 +205,7 @@ abstract class Veloce_HTMX_Controller {
 
 		$cache_key = $this->build_cache_key( $request );
 
-		// 4. Cache read — object cache first (fast, in-memory when Redis/
+		// Cache read — object cache first (fast, in-memory when Redis/
 		// Memcached is available), transient as the persistent fallback.
 		if ( $this->cache_ttl > 0 ) {
 			$cached = wp_cache_get( $cache_key, $this->cache_group );
@@ -219,7 +217,7 @@ abstract class Veloce_HTMX_Controller {
 			}
 		}
 
-		// 5. Output buffer with error containment — a fatal in render()
+		// Output buffer with error containment — a fatal in render()
 		// must never leak a stack trace to the frontend.
 		ob_start();
 		try {
@@ -239,7 +237,7 @@ abstract class Veloce_HTMX_Controller {
 
 		$extra_headers = $this->extra_headers( $request );
 
-		// 6. Cache write.
+		// Cache write.
 		if ( $this->cache_ttl > 0 && '' !== trim( $html ) ) {
 			$payload = array(
 				'html'    => $html,

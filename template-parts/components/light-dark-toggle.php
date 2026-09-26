@@ -26,6 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				'class'  => 'text-white',
 				'width'  => 20,
 				'height' => 20,
+				'title'  => 'Change to dark',
 			)
 		);
 		?>
@@ -39,6 +40,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				'class'  => 'text-white',
 				'width'  => 20,
 				'height' => 20,
+				'title'  => 'Change to light',
 			)
 		);
 		?>

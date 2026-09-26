@@ -1,6 +1,6 @@
 {
   "name": "velocewp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "A modern WordPress + TailwindCSS starter theme for building fast WordPress themes made and managed by [Dapo Obembe](https://www.dapoobembe.com). This lightweight, performance-focused WordPress Tailwind starter theme provides a solid foundation for custom WordPress theme development with TailwindCss, Vite and Advanced Custom Fields (ACF) integration.",
@@ -16,11 +16,13 @@
     "package": "npm run clean && npm run build && node package.js"
   },
   "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20",
     "archiver": "^7.0.1",
     "vite": "^7.1.12",
     "vite-plugin-full-reload": "^1.2.0"
   },
   "dependencies": {
+    "@alpinejs/collapse": "^3.15.12",
     "@tailwindcss/vite": "^4.1.16",
     "alpinejs": "^3.15.11",
     "swiper": "^12.1.3",

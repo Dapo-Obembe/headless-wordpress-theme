@@ -35,18 +35,10 @@ add_action(
 			wp_dequeue_style( 'wp-block-library-css' );
 		}
 
-		// 2. Safe frontend removal of preferences and api-fetch
+		// Safe frontend removal of preferences and api-fetch
 		wp_deregister_script( 'wp-preferences' );
 		wp_deregister_script( 'wp-api-fetch' );
 		wp_inline_script_hide_declaration( 'wp-api-fetch' );
-
-		// Dequeue CF7 on pages it is used.
-		// The form is styled manually.
-		if ( ! is_page( 'contact' ) ) {
-			add_filter( 'wpcf7_load_css', '__return_false' );
-			wp_dequeue_style( 'contact-form-7' );
-			wp_dequeue_script( 'contact-form-7' );
-		}
 	},
 	20
 );
@@ -58,6 +50,28 @@ add_action(
 function wp_inline_script_hide_declaration( $handle ) {
 	wp_add_inline_script( $handle, 'window.wp = window.wp || {}; wp.apiFetch = () => new Promise(()=>{});', 'before' );
 }
+
+// Globall css blocking fix .
+add_filter(
+	'style_loader_tag',
+	function ( $html, $handle ) {
+		if ( 'velocewp-styles' === $handle ) {
+			$html  = preg_replace(
+				"/rel=['\"]stylesheet['\"]/",
+				"rel=\"preload\" as=\"style\" onload=\"this.onload=null;this.rel='stylesheet'\"",
+				$html
+			);
+			$html .= '<noscript>' . str_replace(
+				array( 'rel="preload" as="style" onload="this.onload=null;this.rel=\'stylesheet\'"' ),
+				array( 'rel="stylesheet"' ),
+				$html
+			) . '</noscript>';
+		}
+		return $html;
+	},
+	10,
+	2
+);
 
 /**
  * Forces the loading to eager anywhere I specify it.

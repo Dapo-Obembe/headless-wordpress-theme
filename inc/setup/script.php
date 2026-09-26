@@ -191,8 +191,6 @@ add_action( 'wp_enqueue_scripts', 'velocewp_enqueue_assets' );
 /**
  * Adds type="module" to the scripts.
  *
- * Useful for fixing some swupjs scripts not loading on page transition.
- *
  * @param string $tag the tag being selected.
  * @param string $handle The script handle used in enqueuing it.
  */
@@ -201,11 +199,6 @@ function velocewp_add_type_module( $tag, $handle ) {
 
 	if ( in_array( $handle, $module_handles, true ) ) {
 		$tag = str_replace( '<script', '<script type="module"', $tag );
-
-		// Add data-swup-ignore-script only to main app.
-		if ( 'velocewp-scripts' === $handle || 'vite-app' === $handle ) {
-			$tag = str_replace( '<script type="module"', '<script type="module" data-swup-ignore-script', $tag );
-		}
 	}
 
 	return $tag;
@@ -214,13 +207,28 @@ add_filter( 'script_loader_tag', 'velocewp_add_type_module', 10, 2 );
 
 
 /**
- * Enqueue Turnstile script.
+ * Enqueue Turnstile script on WooCommerce Account and Contact pages only.
+ *
+ * TODO: If you don't use Woocommerce, you can remove the condition
  */
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		if ( is_singular() && comments_open() ) {
-			wp_enqueue_script( 'cf-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', array(), null, true );
+		if ( is_admin() ) {
+			return;
 		}
-	}
+
+		$is_form_page = ( function_exists( 'is_account_page' ) && is_account_page() ) || is_page( array( 'contact', 'contact-us' ) );
+
+		if ( ! $is_form_page ) {
+			// Dequeue common third-party Turnstile handles loading on the home page.
+			wp_dequeue_script( 'cloudflare-turnstile' );
+			wp_dequeue_script( 'cloudflare-turnstile-js' );
+			wp_dequeue_script( 'cft-turnstile' );
+			wp_dequeue_script( 'turnstile' );
+		} else {
+			wp_enqueue_script( 'cloudflare-turnstile-js', 'https://challenges.cloudflare.com/turnstile/v0/api.js', array(), null, true );
+		}
+	},
+	9999
 );

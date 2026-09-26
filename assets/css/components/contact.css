@@ -1,3 +1,6 @@
+/* CF& style. You can wrap the form section with this contactform-wrapper or
+* Change as you like
+*/
 .contactform-wrapper {
   .wpcf7 p {
     @apply mb-4 font-medium text-base;
@@ -59,7 +62,7 @@
     }
   }
 
-  /* your main stylesheet, wherever your @apply rules live */
+  /* cf7 spinner */
   .wpcf7-spinner {
     @apply hidden w-5 h-5 ml-3 align-middle border-2 border-gray-300 border-t-primary rounded-full;
   }

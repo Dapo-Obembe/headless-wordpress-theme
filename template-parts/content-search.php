@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div><!-- .entry-summary -->
 
 	<footer class="entry-footer">
-		<a href="<?php the_permalink(); ?>" class="read-more">Read More</a>
+		<a href="<?php the_permalink(); ?>" class="read-more" aria-label="Read More">Read More</a>
 	</footer><!-- .entry-footer -->
 
 </article><!-- #post-## -->

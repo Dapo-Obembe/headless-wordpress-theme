@@ -15,16 +15,33 @@
 
 */
 
+window.veloceNonce = window.veloceConfig?.nonce ?? null;
+
 import Alpine from "alpinejs";
+import collapse from "@alpinejs/collapse";
 import "./components/veloce-nonce-refresh.js";
 
-// Import Stores & Components
+// Import Stores & Components that are global.
 import { registerMobileMenuStore } from "./stores/mobileMenuStore.js";
-import { registerThemeStore } from "./stores/themeStore.js";
-// import { initBlocks } from "./components/initblocks.js";
-import { initAnimations } from "./components/animation.js";
-import { initToc } from "./components/toc-script.js";
+import { registerThemeStore } from "@/stores/themeStore.js";
+import { initAnimations } from "@/components/animation.js";
 
+//import { observeInViewport } from "./utils/observeInViewport.js";
+/**
+ * HOW TO USE THE observeInViewport()
+ * Assuming you have a section with .project-swiper class:
+ * 
+ * observeInViewport(
+    ".projects-swiper",
+    async () => {
+      const { initProjectSwipper } = await import("./components/projectSlider.js");
+      initProjectSwipper();
+    },
+    { rootMargin: "200px" } // start loading slightly before it's fully in view
+  );
+
+  You can also still go further by conditionally using it on pages
+ */
 // Global Exposure
 window.Alpine = Alpine;
 
@@ -33,10 +50,19 @@ window.Alpine = Alpine;
 registerMobileMenuStore(Alpine);
 registerThemeStore(Alpine);
 
+Alpine.plugin(collapse);
+
+// Dynamic Scripts importation.
+const initToc = async () => {
+  if (document.body.classList.contains("single-post")) {
+    const { initToc } = await import("./components/toc-script.js");
+    initToc();
+  }
+};
+
 // Initialize
 document.addEventListener("DOMContentLoaded", () => {
   // non-alpine fxns first.
-  // initBlocks();
   initAnimations();
   initToc();
 
@@ -52,21 +78,53 @@ window.htmx.config.globalViewTransitions = false;
 document.addEventListener("htmx:afterOnLoad", () => {
   requestAnimationFrame(() => {
     initAnimations();
-    if (document.body.classList.contains("single-post")) {
-      initToc();
-    }
+    initToc();
   });
+});
+
+// Show Loader
+document.addEventListener("htmx:beforeRequest", (event) => {
+  const path = event.detail.requestConfig?.path || "";
+  if (!path) {
+    window.dispatchEvent(new CustomEvent("show-loader"));
+  }
+});
+
+document.addEventListener("htmx:afterSettle", () => {
+  window.dispatchEvent(new CustomEvent("hide-loader"));
+});
+
+// Page transition with indicator
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+
+  if (!link || !link.href) return;
+
+  if (
+    link.target === "_blank" ||
+    link.host !== window.location.host ||
+    link.href.startsWith("mailto:")
+  )
+    return;
+
+  window.dispatchEvent(new CustomEvent("show-loader"));
+});
+
+// BFCache handling
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    window.dispatchEvent(new CustomEvent("hide-loader"));
+  }
 });
 
 window.htmx.config.responseHandling = [
   { code: "204", swap: false },
-  { code: "409", swap: false, error: true }, // let veloce-nonce-refresh.js handle this
+  { code: "409", swap: false, error: true },
   { code: "[23]..", swap: true },
   { code: "[45]..", swap: true, error: false },
   { code: "...", swap: true },
 ];
 
-// Ensure there is redirection to 404 page.
 document.addEventListener("htmx:responseError", (evt) => {
   if (evt.detail.xhr && evt.detail.xhr.status === 409) return;
   document.dispatchEvent(new Event("htmx:afterSettle"));

@@ -1,8 +1,10 @@
 <?php
 /**
- * Validate Turnstile Keys
+ * Validate Turnstile Keys for comment form.
  *
  * @package VeloceWP
+ *
+ * TODO: Declare the Turnstile keys in the wp-config as define( 'TURNSTILE_SECRET_KEY', 'secret-key-here')
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,15 +14,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_filter(
 	'preprocess_comment',
 	function ( $commentdata ) {
+		// Turnstile can't validate on non-production hostnames..
+		if ( 'production' !== wp_get_environment_type() ) {
+			return $commentdata;
+		}
+
 		if ( is_admin() || current_user_can( 'manage_options' ) ) {
 			return $commentdata;
 		}
 
-		$secret   = get_turnstile_secret_key();
-		$token    = sanitize_text_field( $_POST['cf-turnstile-response'] ?? '' );
+		if ( ! defined( 'TURNSTILE_SECRET_KEY' ) || empty( TURNSTILE_SECRET_KEY ) ) {
+			return $commentdata;
+		}
+
+		$secret   = TURNSTILE_SECRET_KEY;
+		$token    = sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ?? '' ) );
 		$referrer = isset( $_SERVER['HTTP_REFERER'] ) ? esc_url( $_SERVER['HTTP_REFERER'] ) : home_url();
 
-		if ( empty( $secret ) || empty( $token ) ) {
+		if ( empty( $token ) ) {
 			wp_die( 'Turnstile verification missing. <a href="' . $referrer . '">Go back</a>.', 'Verification Error' );
 		}
 
@@ -30,10 +41,15 @@ add_filter(
 				'body' => array(
 					'secret'   => $secret,
 					'response' => $token,
-					'remoteip' => $_SERVER['REMOTE_ADDR'],
+					'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
 				),
 			)
 		);
+
+		if ( is_wp_error( $response ) ) {
+			error_log( 'Turnstile verification request failed: ' . $response->get_error_message() );
+			wp_die( 'Turnstile verification failed. <a href="' . $referrer . '">Go back</a>.', 'Verification Error' );
+		}
 
 		$result = json_decode( wp_remote_retrieve_body( $response ), true );
 

@@ -3,7 +3,7 @@
  * Dynamic JSON-LD Schema Output
  *
  * NOTE: For the global/actual website schema, the business/brand will determine
- * the schema type you'll use.
+ * the schema type you'll use. The business type determines which wya to go.
  *
  * Create more schemas if you need them. You can reach out for guidance.
  *
@@ -20,13 +20,32 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Strip HTML and normalize whitespace from ACF WYSIWYG/textarea output
  * before it goes into JSON-LD. Raw <p>/<br> tags break structured data.
  */
-function awc_schema_clean( $value ) {
+function velocewp_schema_clean( $value ) {
 	if ( ! $value ) {
 		return '';
 	}
 	$value = wp_strip_all_tags( $value );
 	return trim( preg_replace( '/\s+/', ' ', $value ) );
 }
+
+/**
+ * Social profile URLs for schema sameAs.
+ */
+function velocewp_schema_social_urls() {
+	$urls  = array();
+	$items = get_field( 'site_social_icons', 'option' );
+
+	if ( is_array( $items ) ) {
+		foreach ( $items as $item ) {
+			if ( ! empty( $item['url'] ) ) {
+				$urls[] = esc_url_raw( $item['url'] );
+			}
+		}
+	}
+
+	return array_values( array_unique( $urls ) );
+}
+
 
 /**
  * GLOBAL: Professional Business Schema.
@@ -42,13 +61,43 @@ function custom_seo_inject_homepage_schema() {
 	}
 
 	$site_url = esc_url( home_url( '/' ) );
-	$logo_url = esc_url( get_field( 'awc_logo', 'option' ) ?: get_site_icon_url( 512 ) );
+	$logo_url = esc_url( get_field( 'velocewp_logo', 'option' ) ?: get_site_icon_url( 512 ) );
+
+	$area_served = array();
+
+	if ( have_rows( 'area_served', 'option' ) ) :
+		while ( have_rows( 'area_served', 'option' ) ) :
+			the_row();
+
+			$area_type    = get_sub_field( 'area_type' );
+			$area_name    = get_sub_field( 'area_name' );
+			$contained_in = get_sub_field( 'contained_in_place' );
+
+			if ( ! $area_name ) {
+				continue;
+			}
+
+			$area = array(
+				'@type' => $area_type ?: 'State',
+				'name'  => $area_name,
+			);
+
+			if ( $contained_in ) {
+				$area['containedInPlace'] = array(
+					'@type' => 'Country',
+					'name'  => $contained_in,
+				);
+			}
+
+			$area_served[] = $area;
+		endwhile;
+	endif;
 
 	$organization = array(
 		'@type'       => 'ProfessionalService',
 		'@id'         => $site_url . '#organization',
 		'name'        => get_bloginfo( 'name' ),
-		'description' => awc_schema_clean( get_field( 'awc_business_description', 'option' ) ),
+		'description' => velocewp_schema_clean( get_field( 'velocewp_business_description', 'option' ) ),
 		'url'         => $site_url,
 		'logo'        => array(
 			'@type' => 'ImageObject',
@@ -58,46 +107,22 @@ function custom_seo_inject_homepage_schema() {
 			'@type' => 'ImageObject',
 			'url'   => $logo_url,
 		),
-		'telephone'   => get_field( 'awc_phone', 'option' ),
+		'telephone'   => get_field( 'velocewp_phone', 'option' ),
 		'priceRange'  => '$$',
 		'address'     => array(
 			'@type'           => 'PostalAddress',
-			'streetAddress'   => get_field( 'awc_street_address', 'option' ),
-			'addressLocality' => get_field( 'awc_city', 'option' ),
-			'addressRegion'   => get_field( 'awc_region', 'option' ),
-			'postalCode'      => get_field( 'awc_postcode', 'option' ),
+			'streetAddress'   => get_field( 'velocewp_street_address', 'option' ),
+			'addressLocality' => get_field( 'velocewp_city', 'option' ),
+			'addressRegion'   => get_field( 'velocewp_region', 'option' ),
+			'postalCode'      => get_field( 'velocewp_postcode', 'option' ),
 			'addressCountry'  => 'NG',
 		),
-		'areaServed'  => array(
-			array(
-				'@type'            => 'State',
-				'name'             => 'Ekiti',
-				'containedInPlace' => array(
-					'@type' => 'Country',
-					'name'  => 'Nigeria',
-				),
-			),
-
-			array(
-				'@type' => 'Country',
-				'name'  => 'Nigeria',
-			),
-		),
-		'sameAs'      => array_values(
-			array_filter(
-				array(
-					get_field( 'awc_facebook', 'option' ),
-					get_field( 'awc_instagram', 'option' ),
-					get_field( 'awc_twitter', 'option' ),
-					get_field( 'awc_linkedin', 'option' ),
-					get_field( 'awc_whatsapp', 'option' ),
-				)
-			)
-		),
+		'areaServed'  => $area_served,
+		'sameAs'      => velocewp_schema_social_urls(),
 	);
 
-	$lat = get_field( 'awc_latitude', 'option' );
-	$lng = get_field( 'awc_longitude', 'option' );
+	$lat = get_field( 'velocewp_latitude', 'option' );
+	$lng = get_field( 'velocewp_longitude', 'option' );
 	if ( $lat && $lng ) {
 		$organization['geo'] = array(
 			'@type'     => 'GeoCoordinates',
@@ -106,7 +131,7 @@ function custom_seo_inject_homepage_schema() {
 		);
 	}
 
-	$maps_url = get_field( 'awc_google_maps_url', 'option' );
+	$maps_url = get_field( 'velocewp_google_maps_url', 'option' );
 	if ( $maps_url ) {
 		$organization['hasMap'] = esc_url( $maps_url );
 	}
@@ -131,7 +156,7 @@ function custom_seo_inject_homepage_schema() {
 				'about'              => array( '@id' => $site_url . '#organization' ),
 				'primaryImageOfPage' => array(
 					'@type' => 'ImageObject',
-					'url'   => esc_url( get_field( 'awc_og_image', 'option' ) ?: get_stylesheet_directory_uri() . '/assets/images/default-og.webp' ),
+					'url'   => esc_url( get_field( 'velocewp_og_image', 'option' ) ?: get_stylesheet_directory_uri() . '/assets/images/default-og.webp' ),
 				),
 			),
 		),
@@ -145,7 +170,7 @@ add_action( 'wp_head', 'custom_seo_inject_homepage_schema', 15 );
  * Per-page schema: BlogPosting + FAQPage
  * Hooked at priority 20 — runs after global Organization/LocalBusiness node (priority 15)
  */
-function awc_output_article_schema() {
+function velocewp_output_article_schema() {
 
 	if ( ! is_singular( 'post' ) ) {
 		return;
@@ -154,7 +179,7 @@ function awc_output_article_schema() {
 	global $post;
 
 	$headline       = get_the_title();
-	$description    = get_field( 'post_meta_description' ) ?: get_the_excerpt();
+	$description    = get_the_excerpt();
 	$date_published = get_the_date( 'c' );
 	$date_modified  = get_the_modified_date( 'c' );
 	$permalink      = get_permalink();
@@ -211,15 +236,15 @@ function awc_output_article_schema() {
 
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }
-add_action( 'wp_head', 'awc_output_article_schema', 20 );
+add_action( 'wp_head', 'velocewp_output_article_schema', 20 );
 
 
 /**
- * AWC All Services Page Schema
+ * VELOCEWP All Services Page Schema
  *
  * NOTE: The SCF/ACF fields must be modified and match.
  */
-function awc_output_services_page_schema() {
+function velocewp_output_services_page_schema() {
 
 	// TODO: Create the service template, if its needed.
 	if ( ! is_page_template( 'templates/services.php' ) ) {
@@ -241,9 +266,9 @@ function awc_output_services_page_schema() {
 	);
 
 	// Pull offer catalog from the same repeater driving the on-page services list
-	if ( have_rows( 'awc_services', 'option' ) ) {
+	if ( have_rows( 'velocewp_services', 'option' ) ) {
 		$offers = array();
-		while ( have_rows( 'awc_services', 'option' ) ) {
+		while ( have_rows( 'velocewp_services', 'option' ) ) {
 			the_row();
 			$offers[] = array(
 				'@type'       => 'Offer',
@@ -263,9 +288,9 @@ function awc_output_services_page_schema() {
 	}
 
 	// Pull FAQs from the same repeater driving the on-page FAQ accordion
-	if ( have_rows( 'awc_faqs', 'option' ) ) {
+	if ( have_rows( 'velocewp_faqs', 'option' ) ) {
 		$questions = array();
-		while ( have_rows( 'awc_faqs', 'option' ) ) {
+		while ( have_rows( 'velocewp_faqs', 'option' ) ) {
 			the_row();
 			$questions[] = array(
 				'@type'          => 'Question',
@@ -290,4 +315,4 @@ function awc_output_services_page_schema() {
 
 	echo "\n" . '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }
-add_action( 'wp_head', 'awc_output_services_page_schema', 20 );
+add_action( 'wp_head', 'velocewp_output_services_page_schema', 20 );

@@ -21,7 +21,7 @@ Thumbs.db
 
 # IDE-specific files
 .idea/
-.vscode/
+# .vscode/
 *.swp
 
 # OS-specific files

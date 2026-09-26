@@ -1,9 +1,11 @@
 <?php
 /**
  * Add turnstile widget to comment form.
- * usually for a website with blog and accept comments.
+ * If the website has blog and allow comments.
  *
  * @package VeloceWP
+ *
+ * TODO: Declare the Turnstile keys in the wp-config as define( 'TURNSTILE_SITE_KEY', 'site-key-here')
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -13,10 +15,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action(
 	'comment_form_after_fields',
 	function () {
-		$site_key = get_turnstile_site_key();
-		if ( empty( $site_key ) ) {
+		if ( 'production' !== wp_get_environment_type() ) {
 			return;
 		}
-		echo '<div class="cf-turnstile" data-sitekey="' . esc_attr( $site_key ) . '"></div>';
+
+		if ( ! defined( 'TURNSTILE_SITE_KEY' ) || empty( TURNSTILE_SITE_KEY ) ) {
+			return;
+		}
+
+		echo '<div class="cf-turnstile my-4" data-sitekey="' . esc_attr( TURNSTILE_SITE_KEY ) . '"></div>';
 	}
 );

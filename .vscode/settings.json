@@ -1,0 +1,16 @@
+{
+  "phpcbf.enable": true,
+  "phpcbf.documentFormattingProvider": true,
+  "phpcbf.standard": "WordPress",
+  "phpcbf.onsave": true,
+  "phpcbf.executablePath": "vendor\\bin\\phpcbf.bat",
+
+  "phpSniffer.autoDetect": true,
+  "phpSniffer.executablesFolder": "vendor\\bin",
+  "phpSniffer.standard": "WordPress",
+
+  "[php]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "wongjn.php-sniffer"
+  }
+}

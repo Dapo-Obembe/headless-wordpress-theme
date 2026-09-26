@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant hover (&:hover);
 
 /* Your custom CSS files */
 @import "./utilities.css";
@@ -40,6 +43,7 @@ html {
 body {
   background: var(--color-bodyBg);
   font-family: var(--font-body);
+  font-synthesis: none;
 
   &.menu-open {
     @apply overflow-hidden;
@@ -58,7 +62,7 @@ body {
 }
 
 html {
-  @apply transition-all duration-300 ease-in;
+  @apply transition-all duration-300 ease-in scroll-smooth;
   &.dark {
     body {
       background-color: var(--color-gray-700);
@@ -92,6 +96,7 @@ h6 {
   @apply w-full max-w-7xl mx-auto;
 }
 
+/* Alpinejs cloaking */
 [x-cloak] {
   display: none !important;
 }

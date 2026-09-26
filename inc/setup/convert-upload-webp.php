@@ -5,7 +5,6 @@
  * * @package VeloceWP
  */
 
-namespace VeloceWP\WebPConvert;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -44,7 +43,7 @@ function velocewp_handle_upload_convert_to_webp( $upload ) {
 					$upload['type'] = 'image/webp';
 
 					// Optionally delete the original file.
-					@unlink( $file_path );
+					wp_delete_file( $file_path );
 				}
 			}
 		}
@@ -52,4 +51,4 @@ function velocewp_handle_upload_convert_to_webp( $upload ) {
 
 	return $upload;
 }
-add_filter( 'wp_handle_upload', __NAMESPACE__ . '\\velocewp_handle_upload_convert_to_webp' );
+add_filter( 'wp_handle_upload', 'velocewp_handle_upload_convert_to_webp' );

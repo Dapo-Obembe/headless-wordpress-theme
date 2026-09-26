@@ -1,0 +1,41 @@
+@view-transition {
+  navigation: auto;
+}
+
+/* Kill the default whole-page crossfade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Header & footer: no animation — they just persist, unchanged */
+::view-transition-old(main-header),
+::view-transition-new(main-header),
+::view-transition-old(main-footer),
+::view-transition-new(main-footer) {
+  animation: none;
+  mix-blend-mode: normal; /* prevents default crossfade blending artifacts */
+}
+
+/* Only entry-content gets the slide */
+::view-transition-old(main-content) {
+  animation: 300ms cubic-bezier(0.7, 0, 0.84, 0) both slide-up-out;
+}
+
+::view-transition-new(main-content) {
+  animation: 400ms cubic-bezier(0.16, 1, 0.3, 1) both slide-up-in;
+}
+
+@keyframes slide-up-out {
+  to {
+    transform: translateY(-2rem);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-up-in {
+  from {
+    transform: translateY(2rem);
+    opacity: 0;
+  }
+}

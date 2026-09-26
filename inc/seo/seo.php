@@ -4,16 +4,25 @@
  *
  * TO DO: If you won't use SEO plugin, create the necessary ACF/SCF fields
  * to match these.
+ *
+ * @package VeloceWP
+ * @author Dapo Obembe
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'wp_head', 'custom_dynamic_seo_meta_tags', 1 );
-
+/**
+ * Add custom SEO features.
+ *
+ * Use this if you don't like too many plugins like me.
+ *
+ * TODO: 1. Add a default OG image and named as default-og.webp inside the images/
+ *      2. Add favicon.ico inside the images/
+ */
 function custom_dynamic_seo_meta_tags() {
-	// Don't run if a dedicated SEO plugin is active
+	// Don't run if a dedicated SEO plugin is active.
 	if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) ) {
 		return;
 	}
@@ -94,7 +103,7 @@ function custom_dynamic_seo_meta_tags() {
 		$title        = get_the_title( $blog_page_id ) . ' | ' . $site_name;
 
 		// 1. Try ACF first
-		$custom_desc = function_exists( 'get_field' ) ? get_field( 'post_meta_description', 'option' ) : '';
+		$custom_desc = function_exists( 'get_field' ) ? get_field( 'blog_archive_description', 'option' ) : '';
 
 		if ( ! empty( $custom_desc ) ) {
 			$description = wp_strip_all_tags( $custom_desc );
@@ -133,7 +142,7 @@ function custom_dynamic_seo_meta_tags() {
 	}
 
 	// Fetch Favicon (ACF with fallbacks).
-	$favicon_url = function_exists( 'get_field' ) ? get_field( 'awc_favicon', 'option' ) : '';
+	$favicon_url = function_exists( 'get_field' ) ? get_field( 'veloce_favicon', 'option' ) : '';
 	if ( empty( $favicon_url ) ) {
 		// Fallback to WP native site icon, then a local default
 		$favicon_url = function_exists( 'get_site_icon_url' ) && get_site_icon_url() ? get_site_icon_url() : get_stylesheet_directory_uri() . '/assets/images/favicon.ico';
@@ -172,3 +181,4 @@ function custom_dynamic_seo_meta_tags() {
 	echo '<meta name="twitter:description" content="' . $description . '">' . "\n";
 	echo '<meta name="twitter:image" content="' . $image_url . '">' . "\n";
 }
+add_action( 'wp_head', 'custom_dynamic_seo_meta_tags', 1 );

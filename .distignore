@@ -5,6 +5,7 @@ package.json
 package-lock.json
 .gitignore
 .distignore
+.vscode/
 vite.config.js
 package.js
 *.log

@@ -15,7 +15,7 @@ export default defineConfig({
 
   resolve: {
     alias: {
-      "@": resolve("./assets"),
+      "@": resolve("./assets/js"),
     },
   },
 
@@ -26,6 +26,20 @@ export default defineConfig({
       input: {
         app: resolve("./assets/js/app.js"),
         style: resolve("./assets/css/input.css"),
+      },
+      output: {
+        // Split vendor code away from main application logic
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            if (id.includes("alpinejs") || id.includes("@alpinejs")) {
+              return "vendor-alpine";
+            }
+            if (id.includes("swiper")) {
+              return "vendor-swiper";
+            }
+            return "vendor";
+          }
+        },
       },
     },
   },
