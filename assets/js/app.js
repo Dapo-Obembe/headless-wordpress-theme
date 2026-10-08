@@ -71,7 +71,16 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // Enable View Transitions for HTMX content swaps  globally.
-window.htmx.config.globalViewTransitions = false;
+if (window.htmx) {
+  window.htmx.config.globalViewTransitions = false;
+  window.htmx.config.responseHandling = [
+    { code: "204", swap: false },
+    { code: "409", swap: false, error: true }, // let veloce-nonce-refresh.js handle this
+    { code: "[23]..", swap: true },
+    { code: "[45]..", swap: true, error: false },
+    { code: "...", swap: true },
+  ];
+}
 
 // Re-run animations after HTMX content load. BECAUSE HTMX Boost is used.
 // If you choose not to use HTMX boost, you can remove this listener and the related HTMX attributes in header.php.
@@ -116,14 +125,6 @@ window.addEventListener("pageshow", (event) => {
     window.dispatchEvent(new CustomEvent("hide-loader"));
   }
 });
-
-window.htmx.config.responseHandling = [
-  { code: "204", swap: false },
-  { code: "409", swap: false, error: true },
-  { code: "[23]..", swap: true },
-  { code: "[45]..", swap: true, error: false },
-  { code: "...", swap: true },
-];
 
 document.addEventListener("htmx:responseError", (evt) => {
   if (evt.detail.xhr && evt.detail.xhr.status === 409) return;
