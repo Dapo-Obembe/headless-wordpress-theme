@@ -7,6 +7,7 @@
  *
  * @package VeloceWP
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

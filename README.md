@@ -10,6 +10,7 @@ This WHAT stack WordPress boilerplate is for WordPress developers (users of Word
 
 - WordPress (WP functions, APIs and all)
 - HTMX to make AJAX call to the server
+- HTMX page transitions merge WordPress head metadata and structured data
 - Alpinejs for interactivity
 - TailwindCSS integration for utility-first styling
 - VITE for better bundling
@@ -20,6 +21,12 @@ This WHAT stack WordPress boilerplate is for WordPress developers (users of Word
 - Performance optimized
 - Developer-friendly architecture
 - Simple and straightforward build process
+
+HTMX page responses include the page-specific `wp_head()` output, which updates the document title, SEO metadata, canonical/social tags, and structured data during navigation. SEO values must still be provided by WordPress or an SEO plugin for each page.
+
+## Developer Documentation
+
+- [Scroll reveal animations](docs/scroll-reveal.md): supported classes, markup examples, runtime behavior, and extension guidance for developers and coding agents.
 
 ## Requirements
 

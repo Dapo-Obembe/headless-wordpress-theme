@@ -15,9 +15,6 @@
  * nonce, updates <body>, and replays the original request — the user
  * never sees the failure.
  *
- * Import this once, after htmx is loaded, e.g. from your Vite entry:
- *   import 'htmx.org';
- *   import './assets/js/veloce-nonce-refresh.js';
  */
 
 (function () {

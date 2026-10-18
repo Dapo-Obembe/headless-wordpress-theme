@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'THEME_VERSION', wp_get_theme()->get( 'Version' ) );
 
 // Define the Vite Dev Server URL.
-define( 'VITE_DEV_SERVER_URL', 'http://localhost:5176' );
+define( 'VITE_DEV_SERVER_URL', 'http://localhost:5178' );
 
 /**
  * Check if Vite dev server is running.
@@ -117,6 +117,16 @@ function velocewp_enqueue_assets() {
 					'strategy'  => 'defer',
 				)
 			);
+			wp_enqueue_script(
+				'htmx-head-support',
+				VITE_DEV_SERVER_URL . '/htmx-ext-head-support.js',
+				array( 'htmx' ),
+				null,
+				array(
+					'in_footer' => false,
+					'strategy'  => 'defer',
+				)
+			);
 
 		}
 	} else {
@@ -161,6 +171,16 @@ function velocewp_enqueue_assets() {
 			get_stylesheet_directory_uri() . '/dist/htmx-ext-preload.js',
 			array(),
 			'2.1.2', // HTMX version, or use THEME_VERSION
+			array(
+				'in_footer' => false,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_enqueue_script(
+			'htmx-head-support',
+			get_stylesheet_directory_uri() . '/dist/htmx-ext-head-support.js',
+			array( 'htmx' ),
+			'2.0.5',
 			array(
 				'in_footer' => false,
 				'strategy'  => 'defer',
