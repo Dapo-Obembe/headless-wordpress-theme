@@ -2,7 +2,7 @@
 /**
  * Conditionally remove block library assets.
  *
- * @package VeloceWP
+ * @package Headless_wp
  * @author  Dapo Obembe
  */
 
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * This fxn removes unused block assets from the frontend.
  * we need it because are pages are beign handled by custom acf blocks.
  */
-function velocewp_remove_unused_block_assets() {
+function headless_wp_remove_unused_block_assets() {
 
 	// Skip if this is a block theme or in admin/editor requests.
 	if ( wp_is_block_theme() || is_admin() || wp_doing_ajax() || wp_is_json_request() ) {
@@ -56,4 +56,4 @@ function velocewp_remove_unused_block_assets() {
 		remove_action( 'wp_footer', 'wp_global_styles_render_svg_filters' );
 	}
 }
-add_action( 'wp_enqueue_scripts', 'velocewp_remove_unused_block_assets', 100 );
+add_action( 'wp_enqueue_scripts', 'headless_wp_remove_unused_block_assets', 100 );

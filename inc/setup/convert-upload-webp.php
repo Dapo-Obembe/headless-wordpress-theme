@@ -2,7 +2,7 @@
 /**
  * Auto-convert uploaded JPEG/PNG to WebP @ 80% quality.
  * Converts the original + forces all generated subsizes to WebP too.
- * * @package VeloceWP
+ * * @package HeadlessWordPressTheme
  */
 
 
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * This snippet automatically converts JPEG, PNG, and GIF images
  * to WebP format during the upload process.
  */
-function velocewp_handle_upload_convert_to_webp( $upload ) {
+function headless_wordpress_theme_convert_to_webp( $upload ) {
 	if ( in_array( $upload['type'], array( 'image/jpeg', 'image/png', 'image/jpg' ) ) ) {
 
 		$file_path = $upload['file'];
@@ -51,4 +51,4 @@ function velocewp_handle_upload_convert_to_webp( $upload ) {
 
 	return $upload;
 }
-add_filter( 'wp_handle_upload', 'velocewp_handle_upload_convert_to_webp' );
+add_filter( 'wp_handle_upload', 'headless_wordpress_theme_convert_to_webp' );

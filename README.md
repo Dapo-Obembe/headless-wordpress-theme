@@ -1,364 +1,448 @@
-# velocewp - WordPress Theme Boilerplate
+# Headless WordPress Theme
 
-A modern WordPress theme boilerplate that uses WHAT stack for building fast WordPress WordPress sites made and managed by [Dapo Obembe](https://www.dapoobembe.com). This lightweight, performance-focused WordPress boilerplate provides a solid foundation for custom WordPress theme development with WordPress, HTMX, Alpinejs and TailwindCSS.
+A lightweight, developer-friendly WordPress theme built exclusively for **Headless WordPress development**.
 
-## Who is VELOCEWP WordPress boilerplate for?
+Designed to work with modern frontend frameworks such as [Nuxt.js](https://nuxt.com/) and [Next.js](https://nextjs.org/), this theme provides a clean WordPress backend foundation without frontend dependencies.
 
-This WHAT stack WordPress boilerplate is for WordPress developers (users of WordPress who actually code) who are not fans of pagebuilders.
+It works particularly well with [WordNuxt Boilerplate](https://github.com/Dapo-Obembe/nuxt-headless-wp).
+
+---
+
+## Why this theme?
+
+Traditional WordPress themes combine content management and frontend presentation. In a headless architecture, these responsibilities are separated.
+
+This theme focuses on the WordPress backend, allowing developers to manage content, custom fields, post types, media and other WordPress functionality while building the actual frontend independently.
+
+**No frontend framework. No CSS framework. No bundler. Just WordPress and the tools you need.**
 
 ## Features
 
-- WordPress (WP functions, APIs and all)
-- HTMX to make AJAX call to the server
-- HTMX page transitions merge WordPress head metadata and structured data
-- Alpinejs for interactivity
-- TailwindCSS integration for utility-first styling
-- VITE for better bundling
-- Advanced Custom Fields (ACF) or Secure Custom Fields (SCF) support and integration
-- Supports Theme updates if you are using it for your clients
-- SEO-friendly structure
-- Security best practices
-- Performance optimized
-- Developer-friendly architecture
-- Simple and straightforward build process
-
-HTMX page responses include the page-specific `wp_head()` output, which updates the document title, SEO metadata, canonical/social tags, and structured data during navigation. SEO values must still be provided by WordPress or an SEO plugin for each page.
-
-## Developer Documentation
-
-- [Scroll reveal animations](docs/scroll-reveal.md): supported classes, markup examples, runtime behavior, and extension guidance for developers and coding agents.
+- **Security-focused:** Includes additional security hardening and reduces unnecessary public-facing WordPress information.
+- **Performance optimizations:** Removes selected unnecessary WordPress output and frontend assets.
+- **ACF/SCF integration:** Supports Advanced Custom Fields and Secure Custom Fields.
+- **Local JSON:** Automatically saves ACF/SCF field groups to the `acf-json` directory for version control.
+- **Custom Post Types:** A dedicated location for registering and managing custom post types.
+- **Options Pages:** Support for managing global site settings.
+- **WebP conversion:** Automatically converts uploaded images to WebP.
+- **Developer-friendly structure:** Organised PHP includes for easier maintenance and extensibility.
+- **WordPress Coding Standards:** Composer-based PHPCS and PHP Code Beautifier and Fixer configuration.
 
 ## Requirements
 
-- WordPress 6.3+
+- WordPress 6.5+
 - PHP 7.4+
-- Node.js 14+
-- npm or yarn
-- Secure Custom Fields/Advanced Custom Fields plugin
-- Basic knowledge of PHP, JS, WordPress, TailwindCSS, Alpinejs, HTMX, and ACF
+- Composer
+- Advanced Custom Fields or Secure Custom Fields
+- Basic knowledge of PHP and WordPress
+
+No Node.js, npm or frontend build tools are required.
+
+---
 
 ## Getting Started
 
-### Installation
+### 1. Installation
 
-1. Clone the repository to your WordPress themes directory:
-
-   ```bash
-   cd wp-content/themes/
-   git clone https://github.com/Dapo-Obembe/velocewp.git your-theme-name
-   cd your-theme-name
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Install composer dependencies:
-
-   ```bash
-   composer install
-   ```
-
-4. Update `style.css` with your theme information:
-
-   ```css
-   /*
-   Theme Name: Your Theme Name
-   Theme URI: https://yourwebsite.com
-   Author: Your Name
-   Author URI: https://yourwebsite.com
-   Description: Your theme description
-   Version: 1.0.0
-   License: GNU General Public License v2 or later
-   License URI: http://www.gnu.org/licenses/gpl-2.0.html
-   Text Domain: your-theme-name
-   */
-   ```
-
-5. Ensure ACF PRO or Secured Custom Fields is installed and activated.
-
-6. Activate the theme in the WordPress admin panel.
-
-7. Go into the SCF/ACF and sync the fields to start with.
-
-## WPCS and PHPCS Setup
-
-If you want your code (for theme) to follow the WPCS (WordPress Coding standards):
-
-1. Run `composer install`
-2. Ensure you install and activate these extensions (php snifer by wongjn and phpcs by shevaua) installed
-3. Then you can lint and fix via: `composer lint` and `composer fix`
-
-4. create .vscode/settings.json in the root of your theme and paste the code below:
-5. ```json
-   {
-     "phpcbf.enable": true,
-     "phpcbf.documentFormattingProvider": true,
-     "phpcbf.standard": "WordPress",
-     "phpcbf.onsave": true,
-     "phpcbf.executablePath": "vendor\\bin\\phpcbf.bat",
-
-     "phpSniffer.autoDetect": true,
-     "phpSniffer.executablesFolder": "vendor\\bin",
-     "phpSniffer.standard": "WordPress",
-
-     "[php]": {
-       "editor.formatOnSave": true,
-       "editor.defaultFormatter": "wongjn.php-sniffer"
-     }
-   }
-   ```
-
-````
-6. Ensure you install these plugins: PHPCS by Shevaua and PHP Sniffer by wongjn
-7. Edit your VSCODE Settings.json and paste this somewhere:
-        "[php]": {
-            "editor.defaultFormatter": "wongjn.php-sniffer"
-        },
-8. Restart your VSCODE and your WPC and PHPCS should be working.
-
-## Development Workflow
-
-### Development Mode
-
-Start the development environment with:
+Navigate to your WordPress themes directory:
 
 ```bash
-npm run dev
-````
-
-and watch for changes.
-
-### Production Build
-
-Create a production-ready build with:
-
-```bash
-npm run build
+cd wp-content/themes/
 ```
 
-This will:
+Clone the repository:
 
-- Minify and optimize all assets
-- Purge unused TailwindCSS classes
-- Generate production CSS and JS files in the dist/
+```bash
+git clone https://github.com/Dapo-Obembe/headless-wordpress-theme.git your-theme-name
+```
+
+Enter the theme directory:
+
+```bash
+cd your-theme-name
+```
+
+### 2. Install dependencies
+
+Install the development dependencies using Composer:
+
+```bash
+composer install
+```
+
+### 3. Configure theme information
+
+Open `style.css` and update the theme metadata to match your project.
+
+```css
+/*
+Theme Name: Your Theme Name
+Theme URI: https://yourwebsite.com
+Author: Your Name
+Author URI: https://yourwebsite.com
+Description: A headless WordPress theme.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: your-theme-name
+*/
+```
+
+### 4. Install ACF or SCF
+
+Install and activate either Secure Custom Fields or Advanced Custom Fields:
+
+- Just search for them in the plugin repo
+
+The theme includes integration for custom fields and local JSON synchronisation.
+
+### 5. Activate the theme
+
+From your WordPress dashboard:
+
+1. Navigate to **Appearance → Themes**.
+2. Activate your newly installed theme.
+3. Navigate to your ACF/SCF field groups.
+4. Synchronise available local JSON field groups where necessary.
+
+Your headless WordPress backend is now ready for configuration.
+
+---
 
 ## Theme Structure
 
-```
+The theme follows a modular structure, separating functionality into dedicated directories.
+
+```text
 your-theme-name/
-|-- .vscode/                # settings for WPCS
-|-- acf-blocks/             # Custom acf blocks you need (See the Note below this section)
-|-- acf-json/               # Your ACF data stored here in JSON immediately you create them in the backend
-├── dist/                   # Compiled assets (auto-generated)
-│   ├── .vite/              # Contains the manifest.json
-│   ├── assets/             # Contains the bundled scripts and styles
-|   |-- icons/
-├── inc/                    # PHP includes
-│   ├── partials/           # Reusable functions for items like img, etc
-│   ├── custom-functions/   # Custom functions that act independently of the theme templates
-│   ├── turnstile/          # For CLoudflare recaptcha setup..for comment form
-│   ├── htmx-routes/        # HTMX REST API Endpoints
-│   ├── post-types/         # Register all your post types
-│   ├── seo/                # For Schema, llms.txt and meta tags
-│   ├── shortcodes/         # Shortcodes used in the theme
-│   ├── filters/            # All filtering actions
-│   ├── setup/              # Theme setup files
-│   └── template-tags/      # Template tags
-│   └── theme-updater-checker/      # For theme update. Leave as is.
-├── assets/                 # Source files
-│   ├── css/                # CSS source files
-│   ├── js/                 # JavaScript source files
-│   └── icons/              # SVG icons
-│   └── fonts/              # Fonts
-│   └── swiperjs/           # SwiperJs files
-│   └── sprite.svg          # Sprite for your svg icons
-├── templates/              # For page templates e.g home, about, contact, etc
-├── template-parts/         # Template partials for modularization
-│   ├── components/         # Component template parts.
-│   ├── htmx/               # HTMX parts. Good for swapping
-├── functions.php           # Theme functions
-├── index.php               # Main template file/Blog Archive
-├── front-page.php          # Home page (if you set static homepage)
-├── header.php              # Header template
-├── footer.php              # Footer template
-├── sidebar.php             # Sidebar template. Useful for blog pages.
-├── page.php                # Page template
-├── single.php              # Single post template
-├── archive.php             # Archive template
-├── search.php              # Search template
-├── 404.php                 # 404 template
-├── style.css               # Theme metadata
-├── composer.json           # Composer set up for WPCS
-├── tailwind.config.js      # TailwindCSS configuration
-├── vite.config.js          # Vite configuration
-├── package.json            # NPM dependencies and scripts
-├── package.js              # Helps you set up the files and folders that the theme needs
-└── README.md               # This file
+├── .vscode/                 # VS Code development settings
+├── acf-json/                # Local ACF/SCF field group JSON
+├── inc/
+│   ├── acf/                 # ACF/SCF integrations
+│   │   ├── acf-function.php
+│   │   ├── acf-performance.php
+│   │   ├── options-pages.php
+│   │   └── save-acf-json.php
+│   ├── performance/         # Performance optimisations
+│   ├── post-types/          # Custom post type registrations
+│   │   └── project.php
+│   └── setup/               # Theme setup and configuration
+│       ├── menus.php
+│       ├── script.php
+│       ├── security.php
+│       └── setup.php
+├── .gitignore
+├── .phpcs.xml
+├── composer.json
+├── footer.php
+├── functions.php
+├── header.php
+├── index.php
+├── README.md
+├── screenshot.png
+└── style.css
 ```
 
-## ACF Block Usage
+---
 
-If you will be using acf blocks in your block editor,
-it means you will need to structure that particular page or pages
-to accommodate blocks. E.g, see the style of the index.php below that support using blocks.
+## Working with Custom Post Types
+
+Custom Post Types are organised inside:
+
+```text
+inc/post-types/
+```
+
+To register a new post type:
+
+1. Create a new PHP file inside `inc/post-types/`.
+2. Register your Custom Post Type using WordPress' `register_post_type()` function.
+3. Set `show_in_rest` to `true` if you intend to access the post type through the WordPress REST API.
+
+Example:
 
 ```php
 <?php
 /**
- * The main template file.
+ * Register project post type.
  *
- * This is the most generic template file in a WordPress theme
- * and one of the two required files for a theme (the other being style.css).
- * It is used to display a page when nothing more specific matches a query.
- * E.g., it puts together the home page when no home.php file exists.
- *
- * @link https://codex.wordpress.org/Template_Hierarchy
- *
- * @package VeloceWP
+ * @package YourTheme
  */
 
-get_header();
-?>
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
-		<?php
-		if ( have_posts() ) {
-
-			while ( have_posts() ) {
-				the_post();
-
-				the_content();
-			}
-		}
-		?>
-
-<?php
-get_footer();
-
+function yourtheme_register_project_post_type() {
+    register_post_type(
+        'project',
+        array(
+            'labels' => array(
+                'name'          => __( 'Projects', 'your-theme-name' ),
+                'singular_name' => __( 'Project', 'your-theme-name' ),
+            ),
+            'public'       => true,
+            'show_in_rest' => true,
+            'has_archive'  => true,
+            'supports'     => array(
+                'title',
+                'editor',
+                'thumbnail',
+                'excerpt',
+            ),
+        )
+    );
+}
+add_action( 'init', 'yourtheme_register_project_post_type' );
 ```
 
-## Customization
+Make sure the new file is included in your theme's loading process.
 
-### TailwindCSS Configuration
+You can then access the post type through the WordPress REST API:
 
-Customize TailwindCSS in the `tailwind.config.js` file: Using the latest Tailwind approach, may not be needed.
-
-```js
-module.exports = {
-  content: [
-    "./**/*.php", // Scan all PHP files
-    "./assets/js/**/*.js", // Scan all JavaScript files
-    "./assets/css/pages/**/*.css",
-  ],
-  theme: {
-    extend: {},
-  },
-  plugins: [],
-};
+```text
+/wp-json/wp/v2/project
 ```
 
-NOTE: Tailwind V4 does not use this anymore but in case classes in your files are not compiled.
+For more advanced API requirements, you can also integrate WPGraphQL.
 
-### Advanced Custom Fields Integration
+---
 
-This boilerplate is built with ACF support in mind and includes:
+## Navigation Menus
 
-- ACF JSON for version control of field groups
-- Helper functions for ACF fields in the `inc/acf/` directory
-- Template parts that integrate with ACF flexible content fields
-- Examples of ACF field usage in various components
+Menu registration is handled in:
 
-Same thing whether its SCF or ACF.
+```text
+inc/setup/menus.php
+```
 
-#### ACF Field Setup
+To add another navigation menu:
 
-ACF Fields you create in the backend are auto-saved in the acf-json/.
-Check the inc/acf/ for the acf setup function.
+1. Open `menus.php`.
+2. Add the menu location using `register_nav_menus()`.
+3. Assign a menu to the location through the WordPress dashboard.
 
-### WordPress Hooks
+Example:
 
-The theme uses WordPress hooks for extensibility. Check files in `inc/filters/` and `inc/setup/` for examples of how to use action and filter hooks.
+```php
+register_nav_menus(
+    array(
+        'header' => __( 'Header Navigation', 'your-theme-name' ),
+        'footer'  => __( 'Footer Navigation', 'your-theme-name' ),
+    )
+);
+```
 
-## Best Practices To Follow
+Menus can then be retrieved and exposed to your frontend through a custom REST API endpoint or WPGraphQL as used in the [WordNuxt Boilerplate](https://github.com/Dapo-Obembe/nuxt-headless-wp).
+
+---
+
+## ACF / SCF Integration
+
+This theme is designed to work with Advanced Custom Fields or Secure Custom Fields.
+
+Included functionality covers:
+
+- Local JSON field group storage.
+- Automatic saving of field groups.
+- Field group synchronisation.
+- Options page integration.
+- Additional ACF/SCF helper functionality.
+
+### Local JSON
+
+Field groups are stored inside:
+
+```text
+acf-json/
+```
+
+This makes it possible to:
+
+- Track field group changes using Git.
+- Share field configurations across environments.
+- Maintain consistent field definitions between development and production.
+- Restore field groups without manually recreating them.
+
+When pulling changes from another environment, check the ACF/SCF administration area for available synchronisation updates.
+
+### Adding custom fields
+
+Create field groups through the WordPress dashboard.
+
+For headless development, expose the necessary fields through the WPGraphQL with an appropriate integration as demonstrated in [WordNuxt Boilerplate](https://github.com/Dapo-Obembe/nuxt-headless-wp).
+
+---
+
+## Security
+
+Security-related configurations are located in:
+
+```text
+inc/setup/security.php
+```
+
+The theme includes measures intended to reduce unnecessary WordPress information exposure and improve the security posture of a headless installation.
+
+These measures are supplementary. They do not replace proper user permissions, strong authentication, HTTPS, regular updates, server hardening or appropriate REST API access controls.
+
+Review the security requirements of your project before exposing WordPress endpoints publicly.
+
+I recommend you don't publicly share your WordPress backend url. Its just for content.
+
+---
+
+## Performance
+
+Performance-related functionality is organised inside:
+
+```text
+inc/performance/
+```
+
+Additional ACF-related optimisations are located in:
+
+```text
+inc/acf/acf-performance.php
+```
+
+## Coding Standards and Development
+
+This project uses WordPress Coding Standards (WPCS) through PHP_CodeSniffer.
+
+### Install development dependencies
+
+```bash
+composer install
+```
+
+### Check coding standards
+
+```bash
+composer lint
+```
+
+### Automatically fix coding standard issues
+
+```bash
+composer fix
+```
+
+### VS Code configuration
+
+Install a PHP CodeSniffer / PHPCBF-compatible extension and configure your workspace in:
+
+```text
+.vscode/settings.json
+```
+
+Example configuration:
+
+```json
+{
+  "phpcbf.enable": true,
+  "phpcbf.documentFormattingProvider": true,
+  "phpcbf.standard": "WordPress",
+  "phpcbf.onsave": true,
+  "phpSniffer.autoDetect": true,
+  "phpSniffer.standard": "WordPress",
+  "[php]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "wongjn.php-sniffer"
+  }
+}
+```
+
+The PHPCS and PHPCBF executables must be installed through Composer and available to VS Code. Adjust executable paths for your operating system if automatic detection does not work.
+
+---
+
+## Connecting Your Frontend
+
+This theme is designed to serve as the WordPress backend for a separately developed frontend.
+
+You can use any framework but I focused on Nuxtjs. See [WordNuxt Boilerplate](https://github.com/Dapo-Obembe/nuxt-headless-wp)
+
+### WordPress GraphQL
+
+If you prefer GraphQL, install and configure [WPGraphQL](https://www.wpgraphql.com/).
+
+This allows your frontend to query WordPress content using GraphQL instead of the REST API.
+
+---
+
+## Best Practices
 
 ### PHP
 
-- Follow WordPress PHP coding standards
-- Use namespaced functions when possible
-- Validate and sanitize user input
-- Use WordPress' native functions for database queries
+- Follow WordPress Coding Standards.
+- Escape output and sanitise input.
+- Use WordPress native APIs where possible.
+- Avoid unnecessary database queries.
+- Keep functionality modular.
+- Use proper capability checks for privileged operations.
 
-### TailwindCSS
+### ACF / SCF
 
-- Use TailwindCSS utility classes instead of custom CSS when possible
-- Create components for reusable UI elements
-- Use responsive variants for mobile-first design
-- Extract common patterns to custom components
+- Store field groups in local JSON.
+- Use meaningful field names.
+- Organise related fields into reusable groups.
+- Expose only the fields required by your frontend.
+- Keep sensitive information out of public API responses.
 
-### Advanced Custom Fields
+### Headless Architecture
 
-- Store field groups in JSON for version control
-- Use ACF flexible content for modular page building
-- Create reusable field groups with the clone field
-- Limit field visibility with conditional logic
+- Keep frontend presentation in your chosen frontend framework.
+- Avoid duplicating frontend functionality in WordPress.
+- Use appropriate API authentication for protected operations.
+- Configure CORS where your deployment architecture requires it.
+- Use environment variables for frontend API configuration.
+- Never expose sensitive WordPress credentials in frontend code.
 
-### JavaScript
-
-- Use modern ES6+ syntax
-- Split code into modular components
-- Use event delegation for better performance
-- Avoid jQuery at all cost
-- Use Alpinejs for interactivity
-
-## Performance Optimization
-
-- TailwindCSS is purged of unused classes in production
-- CSS and JavaScript are minified for production
-- Proper enqueuing of scripts and styles
-- Optimized asset loading
-- Efficient ACF field usage and queries
-
-## Security Considerations
-
-- All user input is sanitized
-- Admin-ajax.php endpoints are nonce-protected
-- Template files are protected against direct access
-- No sensitive information in public-facing files
-- Google reCAPTCHA integration for forms
-
-## Theme Updates
-
-This is handled by YahnisElsts's approach. Check the inc/theme-update-checker and inc/setup/update-checker.
-If you want to do auto update for your clients from your server, consult me here: hello@dapoobembe.com
-
-## Troubleshooting
-
-### Common Issues
-
-- **CSS not updating**: Clear browser cache or run `npm run build` again
-- **PHP errors**: Check the WordPress debug log
-- **Node errors**: Delete `node_modules` and run `npm install` again or install using GitBash (if on Windows)
-- **ACF fields not showing**: Check if ACF Pro is activated and fields are properly registered
+---
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions, suggestions and improvements are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Test your changes.
+5. Submit a Pull Request.
+
+Please keep contributions consistent with WordPress Coding Standards.
 
 ## License
 
-This project is licensed under the GPL v2 or later.
+This project is licensed under the GNU General Public License v2 or later.
+
+See the [GPL v2 license](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html) for details.
 
 ## Credits
 
-- Built by [Dapo Obembe]: https://www.dapoobembe.com
-- TailwindCSS: https://tailwindcss.com
-- HTMX: https://htmx.org
-- ALPINEJS: https://alpinejs.dev
-- WordPress: https://wordpress.org
-- Secure Custom Fields: https://developer.wordpress.org/secure-custom-fields/
+- **Author:** [Dapo Obembe](https://www.dapoobembe.com)
+- **WordPress:** [wordpress.org](https://wordpress.org/)
+- **Secure Custom Fields:** [Developer Documentation](https://developer.wordpress.org/secure-custom-fields/)
+- **WPGraphQL:** [wpgraphql.com](https://www.wpgraphql.com/)
 
-## Contact
+## Related Projects
 
-For support or inquiries, please contact [hello@dapoobembe.com].
+### WordNuxt Boilerplate
+
+A Nuxt.js starter for building headless WordPress websites.
+
+[Explore WordNuxt Boilerplate](https://github.com/Dapo-Obembe/nuxt-headless-wp)
+
+---
+
+## Support
+
+Found a problem or have a question?
+
+- Open an issue on [GitHub](https://github.com/Dapo-Obembe/headless-wordpress-theme/issues).
+- Get in touch: hello@dapoobembe.com.
+
+If you find this project useful, consider giving it a ⭐ on GitHub.
+
+**Happy headless WordPress development!!!**

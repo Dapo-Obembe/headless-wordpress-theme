@@ -21,16 +21,9 @@ function include_inc_files() {
 	$files = array(
 
 		'./inc/acf/', // ACF/SCF Functions.
-		'./inc/custom-functions/', // Custom functions that act independently of the theme templates.
-		'./inc/turnstile/', // Cloudflare Turnstile. Remove if you don't want recaptcha.
-		'./inc/htmx-routes/', // HTMX routes. Remove if you don't want to use HTMX.
-		'./inc/partials/', // Custom functions re-usable UI elements used across the theme.
 		'./inc/performance/', // Performance functions and hooks.
 		'./inc/post-types/', // Register all your post types.
-		'./inc/shortcodes/', // Shortcodes used in the theme.
-		'./inc/filters/', // All filtering actions.
 		'./inc/setup/', // Theme setup files.
-		'./inc/template-tags/', // Template tags.
 	);
 
 	foreach ( $files as $include ) {

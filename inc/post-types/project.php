@@ -2,7 +2,7 @@
 /**
  * Register project CPT.
  *
- * @package VeloceWP
+ * @package HeadlessWordPressTheme
  * @since 1.0.0
  */
 

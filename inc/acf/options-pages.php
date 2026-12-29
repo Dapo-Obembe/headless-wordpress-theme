@@ -4,7 +4,7 @@
  *
  * You can create more options here and edit to match the project.
  *
- * @package VeloceWP
+ * @package HeadlessWordPressTheme
  *
  * @author Dapo Obembe <https://www.dapoobembe.com>
  */
@@ -29,16 +29,6 @@ if ( function_exists( 'acf_add_options_page' ) ) {
 
 	acf_add_options_page(
 		array(
-			'page_title'  => 'General Settings', // Title displayed on the options page.
-			'menu_title'  => 'General', // Title displayed in the WordPress admin menu.
-			'parent_slug' => 'theme-settings',
-			'capability'  => 'manage_options',
-			'redirect'    => false,
-		)
-	);
-
-	acf_add_options_page(
-		array(
 			'page_title'  => 'Footer Settings', // Title displayed on the options page.
 			'menu_title'  => 'Footer', // Title displayed in the WordPress admin menu.
 			'parent_slug' => 'theme-settings',
@@ -51,15 +41,6 @@ if ( function_exists( 'acf_add_options_page' ) ) {
 		array(
 			'page_title'  => 'Header Settings', // Title displayed on the options page.
 			'menu_title'  => 'Header', // Title displayed in the WordPress admin menu.
-			'parent_slug' => 'theme-settings',
-			'capability'  => 'manage_options',
-			'redirect'    => false,
-		)
-	);
-	acf_add_options_page(
-		array(
-			'page_title'  => 'Cookie Consent Settings', // Title displayed on the options page.
-			'menu_title'  => 'Cookie Consent', // Title displayed in the WordPress admin menu.
 			'parent_slug' => 'theme-settings',
 			'capability'  => 'manage_options',
 			'redirect'    => false,

@@ -2,7 +2,7 @@
 /**
  * These files save the SCF/ACF data from the backend inside the acf-json/
  *
- * @package VeloceWP
+ * @package HeadlessWordPressTheme
  *
  * @author Dapo Obembe <https://www.dapoobembe.com>
  */

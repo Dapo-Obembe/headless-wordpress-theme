@@ -2,7 +2,7 @@
 /**
  * ACF Performance Fxns.
  *
- * @package VeloceWP
+ * @package HeadlessWordPressTheme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

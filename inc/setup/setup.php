@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'tailpress_tw_plate_setup' ) ) :
+if ( ! function_exists( 'headless_wp_setup' ) ) :
 
 	/**
 	 * Sets up theme defaults and registers support for various WordPress features.
 	 */
-	function tailpress_tw_plate_setup() {
+	function headless_wp_setup() {
 
 		/*
 		 * Let WordPress manage the document title.
@@ -22,16 +22,6 @@ if ( ! function_exists( 'tailpress_tw_plate_setup' ) ) :
 		 * Enable support for Post Thumbnails on posts and pages.
 		 */
 		add_theme_support( 'post-thumbnails' );
-
-		/*
-		 * Register navigation menus.
-		 */
-		register_nav_menus(
-			array(
-				'primary' => esc_html__( 'Primary Menu', 'tailpress' ),
-				'footer'  => esc_html__( 'Footer Menu', 'tailpress' ),
-			)
-		);
 
 		/*
 		 * Switch default core markup for search form, comment form, etc., to HTML5.
@@ -61,12 +51,7 @@ if ( ! function_exists( 'tailpress_tw_plate_setup' ) ) :
 				'flex-width'  => true,
 			)
 		);
-
-		/*
-		 * Add theme support for selective refresh for widgets.
-		 */
-		add_theme_support( 'customize-selective-refresh-widgets' );
 	}
 
 endif;
-add_action( 'after_setup_theme', 'tailpress_tw_plate_setup' );
+add_action( 'after_setup_theme', 'headless_wp_setup' );
